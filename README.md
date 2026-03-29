@@ -4,7 +4,7 @@ CityWallet este o aplicație web care centralizează într-un singur loc
 interacțiunile digitale ale unui cetățean cu serviciile urbane.
 Prin intermediul unui wallet digital, utilizatorii pot gestiona
 abonamente de transport, bilete la evenimente și bonuri de reciclare
-SGR — fără să folosească aplicații separate pentru fiecare serviciu.
+SGR fără să folosească aplicații separate pentru fiecare serviciu.
 
 ## Descriere
 
