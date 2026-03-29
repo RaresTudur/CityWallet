@@ -1,0 +1,84 @@
+erDiagram
+  APP_USER {
+    uuid id PK
+    string email
+    string password_hash
+    string full_name
+    string phone_number
+    string role
+    timestamp created_at
+  }
+  WALLET {
+    uuid id PK
+    uuid user_id FK
+    decimal balance
+    string currency
+    timestamp updated_at
+  }
+  TRANZACTIE {
+    uuid id PK
+    uuid wallet_id FK
+    decimal amount
+    string type
+    string category
+    string payment_method
+    string card_last_four
+    string status
+    string description
+    timestamp created_at
+  }
+  ABONAMENT {
+    uuid id PK
+    uuid user_id FK
+    uuid tranzactie_id FK
+    string tip
+    date valid_from
+    date valid_until
+    string status
+    string qr_code
+  }
+  EVENIMENT {
+    uuid id PK
+    string name
+    string location
+    timestamp event_date
+    decimal price
+    int total_seats
+    int available_seats
+  }
+  BILET {
+    uuid id PK
+    uuid user_id FK
+    uuid eveniment_id FK
+    uuid tranzactie_id FK
+    string linie
+    string tip
+    string qr_code
+    string status
+    timestamp purchased_at
+  }
+  TAG_EVENIMENT {
+    uuid id PK
+    string name
+  }
+  CHITANTA_SGR {
+    uuid id PK
+    uuid user_id FK
+    uuid tranzactie_id FK
+    string sgr_code
+    decimal value
+    string status
+    string issuer_location
+    timestamp redeemed_at
+  }
+
+  APP_USER ||--|| WALLET : "are"
+  WALLET ||--o{ TRANZACTIE : "genereaza"
+  APP_USER ||--o{ ABONAMENT : "detine"
+  APP_USER ||--o{ BILET : "cumpara"
+  APP_USER ||--o{ CHITANTA_SGR : "colecteaza"
+  EVENIMENT ||--o{ BILET : "are"
+  EVENIMENT }o--o{ TAG_EVENIMENT : "etichetat cu"
+  TRANZACTIE ||--o| ABONAMENT : "plateste"
+  TRANZACTIE ||--o| BILET : "plateste"
+  TRANZACTIE ||--o| CHITANTA_SGR : "crediteaza"

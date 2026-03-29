@@ -1,0 +1,47 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Ignored default folder with query files
+/queries/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+
+# Gradle local/cache
+.gradle/
+
+# Build output
+build/
+out/
+target/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+logs/
+
+# IDE - IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# OS - macOS
+.DS_Storeß
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Optional local config
+application-local.properties
+application-dev.properties
