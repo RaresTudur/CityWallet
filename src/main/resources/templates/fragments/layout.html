@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  Master layout. Pages render via:
+    <html th:replace="~{fragments/layout :: page(~{::section}, 'dashboard')}">
+      <body><section> ...page content... </section></body>
+    </html>
+  Args:  content = the page's <section>,  active = nav key for highlighting.
+-->
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="page(content, active)">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CityWallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"/>
+  <link rel="stylesheet" th:href="@{/css/tokens.css}" href="/css/tokens.css"/>
+  <link rel="stylesheet" th:href="@{/css/base.css}" href="/css/base.css"/>
+  <link rel="stylesheet" th:href="@{/css/layout.css}" href="/css/layout.css"/>
+  <link rel="stylesheet" th:href="@{/css/components.css}" href="/css/components.css"/>
+  <link rel="stylesheet" th:href="@{/css/card-tilt.css}" href="/css/card-tilt.css"/>
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar: icon-only, each icon carries its domain color via --accent -->
+  <aside class="sidebar">
+    <a class="sidebar__brand" th:href="@{/dashboard}" href="/dashboard" aria-label="CityWallet">C</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__item" th:href="@{/dashboard}" href="/dashboard"
+         th:classappend="${active == 'dashboard'} ? 'is-active'"
+         style="--accent: var(--teal)">
+        <span aria-hidden="true">🏠</span><span class="nav__label">Acasă</span>
+      </a>
+      <a class="nav__item" th:href="@{/abonamente}" href="/abonamente"
+         th:classappend="${active == 'abonamente'} ? 'is-active'"
+         style="--accent: var(--ember)">
+        <span aria-hidden="true">🚌</span><span class="nav__label">Abonamente</span>
+      </a>
+      <a class="nav__item" th:href="@{/evenimente}" href="/evenimente"
+         th:classappend="${active == 'evenimente' or active == 'bilete'} ? 'is-active'"
+         style="--accent: var(--violet)">
+        <span aria-hidden="true">🎫</span><span class="nav__label">Evenimente</span>
+      </a>
+      <a class="nav__item" th:href="@{/sgr}" href="/sgr"
+         th:classappend="${active == 'sgr'} ? 'is-active'"
+         style="--accent: var(--moss)">
+        <span aria-hidden="true">♻️</span><span class="nav__label">SGR</span>
+      </a>
+      <a class="nav__item" th:href="@{/tranzactii}" href="/tranzactii"
+         th:classappend="${active == 'tranzactii'} ? 'is-active'"
+         style="--accent: var(--teal)">
+        <span aria-hidden="true">📋</span><span class="nav__label">Tranzacții</span>
+      </a>
+      <span class="nav__spacer"></span>
+      <a class="nav__item" th:href="@{/profil}" href="/profil"
+         th:classappend="${active == 'profil'} ? 'is-active'"
+         style="--accent: var(--teal)">
+        <span aria-hidden="true">⚙️</span><span class="nav__label">Setări</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="shell">
+    <header class="topbar">
+      <span class="topbar__brand">CityWallet</span>
+      <div class="topbar__right">
+        <button class="icon-btn" type="button" aria-label="Notificări">🔔</button>
+        <a class="user-chip" th:href="@{/profil}" href="/profil">
+          <span class="user-chip__avatar"
+                th:text="${userInitials} ?: 'RT'">RT</span>
+          <span class="user-chip__name"
+                th:text="${userName} ?: 'Rareș Tudur'">Rareș Tudur</span>
+          <span class="muted" aria-hidden="true">▾</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="content">
+      <th:block th:replace="${content}">
+        <!-- page content is injected here -->
+      </th:block>
+    </main>
+  </div>
+</div>
+
+<script th:src="@{/js/sidebar.js}" src="/js/sidebar.js"></script>
+<script th:src="@{/js/card-tilt.js}" src="/js/card-tilt.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'abonamente')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--ember)">
+      <span class="eyebrow">🚌 Transport</span>
+      <h1>Cumpără abonament</h1>
+      <span class="accent-bar"></span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <form th:action="@{/abonamente}" action="/abonamente" method="post">
+
+        <div class="field">
+          <span class="field__label">Tip abonament</span>
+          <div class="chip-group" role="radiogroup" aria-label="Tip abonament">
+            <label class="chip"><input type="radio" name="tip" value="BUS" checked/>🚌 Bus</label>
+            <label class="chip"><input type="radio" name="tip" value="METRO"/>🚇 Metro</label>
+            <label class="chip"><input type="radio" name="tip" value="TRAM"/>🚊 Tram</label>
+          </div>
+        </div>
+
+        <div class="auth__row" style="display:grid; grid-template-columns:1fr 1fr; gap: var(--s-4)">
+          <div class="field">
+            <label class="field__label" for="validFrom">Valabil de la</label>
+            <input class="input-box" type="date" id="validFrom" name="validFrom"/>
+          </div>
+          <div class="field">
+            <label class="field__label" for="validUntil">Până la</label>
+            <input class="input-box" type="date" id="validUntil" name="validUntil"/>
+          </div>
+        </div>
+
+        <button class="btn btn--ember btn--block" type="submit" style="margin-top: var(--s-2)">
+          Confirmă — 45.00 RON
+        </button>
+      </form>
+    </div>
+
+    <aside class="panel">
+      <span class="eyebrow">Rezumat</span>
+      <h3 style="margin: var(--s-3) 0">Abonament lunar</h3>
+      <div class="txn" style="grid-template-columns: 1fr auto; padding-left: 0; padding-right: 0">
+        <span class="muted">Preț</span><span class="mono">45.00 RON</span>
+      </div>
+      <div class="txn" style="grid-template-columns: 1fr auto; padding-left: 0; padding-right: 0; border-bottom: none">
+        <span class="muted">Sold după plată</span><span class="mono">202.80 RON</span>
+      </div>
+      <p class="muted" style="font-size: var(--t-xs); margin-top: var(--s-3)">
+        Suma se scade din portofel și generează o tranzacție.
+      </p>
+    </aside>
+  </div>
+
+</section>
+</body>
+</html>

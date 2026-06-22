@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Înregistrare · CityWallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"/>
+  <link rel="stylesheet" th:href="@{/css/tokens.css}" href="/css/tokens.css"/>
+  <link rel="stylesheet" th:href="@{/css/base.css}" href="/css/base.css"/>
+  <link rel="stylesheet" th:href="@{/css/components.css}" href="/css/components.css"/>
+  <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css"/>
+</head>
+<body class="auth">
+<div class="auth__grid" aria-hidden="true"></div>
+
+<main class="auth__card">
+  <div class="auth__brand">
+    <span class="auth__mark">C</span>
+    <div>
+      <h1>Creează cont</h1>
+      <p class="muted">Un singur portofel pentru tot orașul</p>
+    </div>
+  </div>
+
+  <div class="auth__rule"></div>
+
+  <div th:if="${error}" class="auth__alert" role="alert" th:text="${error}"></div>
+
+  <form th:action="@{/register}" action="/register" method="post" th:object="${registerDto}">
+    <div class="auth__row">
+      <div class="field">
+        <label class="field__label" for="firstName">Prenume</label>
+        <input class="field__input" type="text" id="firstName" th:field="*{firstName}"
+               name="firstName" placeholder="John" required autofocus/>
+      </div>
+      <div class="field">
+        <label class="field__label" for="lastName">Nume</label>
+        <input class="field__input" type="text" id="lastName" th:field="*{lastName}"
+               name="lastName" placeholder="Doe" required/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="email">Email</label>
+      <input class="field__input" type="email" id="email" th:field="*{email}"
+             name="email" autocomplete="email" placeholder="nume@email.ro" required/>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="phoneNumber">Telefon</label>
+      <input class="field__input" type="tel" id="phoneNumber" th:field="*{phoneNumber}"
+             name="phoneNumber" autocomplete="tel" placeholder="07xx xxx xxx"/>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="rpassword">Parolă</label>
+      <input class="field__input" type="password" id="rpassword" th:field="*{password}"
+             name="password" autocomplete="new-password" placeholder="minim 8 caractere" required/>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="confirmPassword">Confirmă parola</label>
+      <input class="field__input" type="password" id="confirmPassword" th:field="*{confirmPassword}"
+             name="confirmPassword" autocomplete="new-password" placeholder="••••••••" required/>
+    </div>
+
+    <button class="btn btn--primary btn--block" type="submit" style="margin-top: var(--s-2)">
+      → Creează contul
+    </button>
+  </form>
+
+  <p class="auth__switch muted">
+    Ai deja cont?
+    <a th:href="@{/login}" href="/login" class="c-teal">Intră în cont</a>
+  </p>
+</main>
+</body>
+</html>

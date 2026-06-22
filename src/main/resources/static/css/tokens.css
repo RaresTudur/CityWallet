@@ -1,0 +1,61 @@
+/* tokens.css — CityWallet design tokens (single source of truth) */
+
+:root {
+  /* ---- Color ---- */
+  --void: #080808;
+  --surface: #111118;
+  --surface-raised: #1e1e2c;
+  --line: #262633;          /* hairline borders derived from surface-raised */
+  --text: #e2e8f0;
+  --muted: #8892a4;
+  --muted-dim: #5a6273;
+
+  --teal: #00c9a7;
+  --ember: #ff6b35;
+  --violet: #a78bfa;
+  --moss: #4ade80;
+  --amber: #f59e0b;
+  --danger: #f8717a;
+
+  --chip-gold: #c9a84c;
+
+  /* translucent domain tints for backgrounds/badges */
+  --teal-soft: rgba(0, 201, 167, 0.12);
+  --ember-soft: rgba(255, 107, 53, 0.12);
+  --violet-soft: rgba(167, 139, 250, 0.12);
+  --moss-soft: rgba(74, 222, 128, 0.12);
+  --amber-soft: rgba(245, 158, 11, 0.12);
+
+  /* ---- Typography ---- */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-base: 1rem;
+  --t-md: 1.25rem;
+  --t-lg: 1.5rem;
+  --t-xl: 2rem;
+  --t-2xl: 3rem;
+
+  /* ---- Space ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+
+  /* ---- Form ---- */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --sidebar-w: 64px;
+  --topbar-h: 64px;
+  --content-max: 1080px;
+
+  --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

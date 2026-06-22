@@ -1,0 +1,102 @@
+/* base.css — reset, body defaults, typography primitives */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--void);
+  min-height: 100vh;
+  /* faint city-grid texture: two perpendicular hairline families */
+  background-image:
+    linear-gradient(transparent 95%, rgba(136, 146, 164, 0.045) 95%),
+    linear-gradient(90deg, transparent 95%, rgba(136, 146, 164, 0.045) 95%);
+  background-size: 44px 44px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+h1 { font-size: var(--t-xl); }
+h2 { font-size: var(--t-lg); }
+h3 { font-size: var(--t-md); }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+ul { list-style: none; }
+
+/* Mono utility for amounts, ids, codes */
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* An "eyebrow" — a small uppercase label that signposts a section */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.muted { color: var(--muted); }
+
+/* Domain text colors */
+.c-teal { color: var(--teal); }
+.c-ember { color: var(--ember); }
+.c-violet { color: var(--violet); }
+.c-moss { color: var(--moss); }
+.c-amber { color: var(--amber); }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--teal);
+  color: var(--void);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

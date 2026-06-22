@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'sgr')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--moss)">
+      <span class="eyebrow">♻️ Garanție SGR</span>
+      <h1>Chitanțe SGR</h1>
+      <span class="accent-bar"></span>
+    </div>
+  </div>
+
+  <!-- Add receipt: an sgr_code credits the wallet -->
+  <div class="panel" style="margin-bottom: var(--s-5)">
+    <form th:action="@{/sgr}" action="/sgr" method="post"
+          style="display:flex; gap: var(--s-3); align-items:flex-end; flex-wrap:wrap">
+      <div class="field" style="margin-bottom:0; flex:1; min-width: 220px">
+        <label class="field__label" for="sgrCode">Cod chitanță SGR</label>
+        <input class="input-box mono" type="text" id="sgrCode" name="sgrCode"
+               placeholder="SGR-XXXX-XXXX" required/>
+      </div>
+      <button class="btn btn--moss" type="submit">+ Adaugă chitanță</button>
+    </form>
+  </div>
+
+  <div class="panel" style="padding: 0">
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Locație</th>
+            <th>Data</th>
+            <th>Cod</th>
+            <th class="num">Valoare</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kaufland Băneasa</td>
+            <td class="mono">18 iun 2026</td>
+            <td class="mono muted">SGR-7H2K-91</td>
+            <td class="num c-moss">+2.50</td>
+            <td><span class="badge badge--active">● Creditat</span></td>
+          </tr>
+          <tr>
+            <td>Mega Image Dorobanți</td>
+            <td class="mono">11 iun 2026</td>
+            <td class="mono muted">SGR-3P8Q-44</td>
+            <td class="num c-moss">+4.00</td>
+            <td><span class="badge badge--active">● Creditat</span></td>
+          </tr>
+          <tr>
+            <td>Carrefour Orhideea</td>
+            <td class="mono">02 iun 2026</td>
+            <td class="mono muted">SGR-9LZ2-07</td>
+            <td class="num c-moss">+1.50</td>
+            <td><span class="badge badge--pending">● În procesare</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="muted" style="font-size: var(--t-sm); margin-top: var(--s-4)">
+    Fiecare chitanță validă creditează automat soldul portofelului.
+  </p>
+
+</section>
+</body>
+</html>

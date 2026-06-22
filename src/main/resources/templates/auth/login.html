@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Intră în cont · CityWallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"/>
+  <link rel="stylesheet" th:href="@{/css/tokens.css}" href="/css/tokens.css"/>
+  <link rel="stylesheet" th:href="@{/css/base.css}" href="/css/base.css"/>
+  <link rel="stylesheet" th:href="@{/css/components.css}" href="/css/components.css"/>
+  <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css"/>
+</head>
+<body class="auth">
+<div class="auth__grid" aria-hidden="true"></div>
+
+<main class="auth__card">
+  <div class="auth__brand">
+    <span class="auth__mark">C</span>
+    <div>
+      <h1>CityWallet</h1>
+      <p class="muted">Portofelul tău urban</p>
+    </div>
+  </div>
+
+  <div class="auth__rule"></div>
+
+  <!-- Spring Security posts to /login by default -->
+  <form th:action="@{/login}" action="/login" method="post">
+    <div th:if="${param.error}" class="auth__alert" role="alert">
+      Email sau parolă greșite.
+    </div>
+    <div th:if="${param.logout}" class="auth__note" role="status">
+      Te-ai deconectat.
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="username">Email</label>
+      <input class="field__input" type="email" id="username" name="username"
+             autocomplete="email" placeholder="nume@oras.ro" required autofocus/>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="password">Parolă</label>
+      <input class="field__input" type="password" id="password" name="password"
+             autocomplete="current-password" placeholder="••••••••" required/>
+    </div>
+
+    <button class="btn btn--primary btn--block" type="submit" style="margin-top: var(--s-2)">
+      → Intră în cont
+    </button>
+  </form>
+
+  <p class="auth__switch muted">
+    Nu ai cont?
+    <a th:href="@{/register}" href="/register" class="c-teal">Înregistrează-te</a>
+  </p>
+</main>
+</body>
+</html>

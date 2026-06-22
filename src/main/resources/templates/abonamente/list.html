@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'abonamente')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--ember)">
+      <span class="eyebrow">🚌 Transport</span>
+      <h1>Abonamente</h1>
+      <span class="accent-bar"></span>
+    </div>
+    <a class="btn btn--ember" th:href="@{/abonamente/nou}" href="/abonamente/nou">+ Cumpără abonament</a>
+  </div>
+
+  <!-- Active passes; iterate over ${abonamente} when wired, sample shown otherwise -->
+  <div th:remove="${abonamente == null} ? 'none' : 'all'">
+    <article class="pass">
+      <span class="pass__rail"></span>
+      <div>
+        <div class="pass__tip">BUS</div>
+        <div class="pass__meta">STB · valabil 01 iun → 30 iun 2026</div>
+        <span class="badge badge--active" style="margin-top: var(--s-3)">● Activ</span>
+      </div>
+      <div class="qr" aria-label="Cod QR abonament"></div>
+    </article>
+
+    <article class="pass">
+      <span class="pass__rail" style="background: var(--ember)"></span>
+      <div>
+        <div class="pass__tip">METRO</div>
+        <div class="pass__meta">Metrorex · valabil 14 iun → 13 iul 2026</div>
+        <span class="badge badge--active" style="margin-top: var(--s-3)">● Activ</span>
+      </div>
+      <div class="qr" aria-label="Cod QR abonament"></div>
+    </article>
+
+    <article class="pass" style="opacity: 0.7">
+      <span class="pass__rail" style="background: var(--muted-dim)"></span>
+      <div>
+        <div class="pass__tip" style="color: var(--muted)">TRAM</div>
+        <div class="pass__meta">STB · expirat 31 mai 2026</div>
+        <span class="badge badge--expired" style="margin-top: var(--s-3)">Expirat</span>
+      </div>
+      <div class="qr" style="opacity: 0.3" aria-label="Cod QR expirat"></div>
+    </article>
+  </div>
+
+  <!-- Real data loop (used once a controller supplies ${abonamente}) -->
+  <th:block th:if="${abonamente != null}">
+    <article class="pass" th:each="a : ${abonamente}">
+      <span class="pass__rail"></span>
+      <div>
+        <div class="pass__tip" th:text="${a.tip}">BUS</div>
+        <div class="pass__meta">
+          valabil <span th:text="${a.validFrom}">01 iun</span> →
+          <span th:text="${a.validUntil}">30 iun</span>
+        </div>
+        <span class="badge badge--active" style="margin-top: var(--s-3)"
+              th:text="'● ' + ${a.status}">● Activ</span>
+      </div>
+      <div class="qr" aria-label="Cod QR abonament"></div>
+    </article>
+  </th:block>
+
+</section>
+</body>
+</html>

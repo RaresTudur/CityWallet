@@ -1,0 +1,171 @@
+/* card-tilt.css — the signature: a physical NFC transit card */
+
+.card-stage {
+  /* perspective lives on the parent so the child can rotate in 3D */
+  perspective: 1100px;
+  max-width: 460px;
+}
+
+.transit-card {
+  position: relative;
+  aspect-ratio: 1.586 / 1; /* ISO/IEC 7810 ID-1, a real card */
+  border-radius: 18px;
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--text);
+  background:
+    radial-gradient(120% 140% at 0% 0%, #20202e 0%, transparent 55%),
+    linear-gradient(150deg, #15151f 0%, #0c0c12 55%, #181826 100%);
+  border: 1px solid #2a2a3a;
+  box-shadow: var(--shadow-card);
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease);
+  will-change: transform;
+}
+
+/* holographic shimmer — a slow conic sweep, low opacity, only on hover */
+.transit-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 201, 167, 0.18) 60deg,
+    rgba(167, 139, 250, 0.16) 130deg,
+    transparent 200deg,
+    rgba(0, 201, 167, 0.12) 300deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  animation: holo-spin 9s linear infinite;
+}
+
+.transit-card:hover::before { opacity: 1; }
+
+@keyframes holo-spin {
+  to { transform: rotate(1turn); }
+}
+
+/* subtle network/circuit lines in the body */
+.transit-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(90deg, transparent 96%, rgba(136, 146, 164, 0.06) 96%),
+    linear-gradient(transparent 96%, rgba(136, 146, 164, 0.06) 96%);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+/* keep contents above the shimmer/grid */
+.transit-card > * { position: relative; z-index: 1; }
+
+.tc__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.tc__network {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* gold chip */
+.tc__chip {
+  width: 46px;
+  height: 34px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #e7cf86 0%, #c9a84c 45%, #9c7e36 100%);
+  position: relative;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+/* chip contact lines */
+.tc__chip::before,
+.tc__chip::after {
+  content: "";
+  position: absolute;
+  background: rgba(76, 58, 20, 0.55);
+}
+.tc__chip::before { left: 0; right: 0; top: 50%; height: 1px; }
+.tc__chip::after { top: 0; bottom: 0; left: 33%; width: 1px; box-shadow: 14px 0 0 rgba(76,58,20,0.55); }
+
+.tc__balance {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tc__balance .label {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tc__amount {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.tc__amount .cur { font-size: var(--t-md); color: var(--teal); margin-left: 6px; }
+
+.tc__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.tc__name {
+  font-family: var(--font-display);
+  font-size: var(--t-md);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tc__since { font-size: var(--t-xs); color: var(--muted); font-family: var(--font-mono); }
+
+/* teal stripe along the bottom edge */
+.tc__stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  z-index: 2;
+  background: linear-gradient(90deg, var(--teal), #2af0d0 50%, var(--teal));
+}
+
+/* moving glare driven by JS custom props (--mx/--my); harmless if JS off */
+.tc__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 255, 255, 0.10),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.transit-card:hover .tc__glare { opacity: 1; }

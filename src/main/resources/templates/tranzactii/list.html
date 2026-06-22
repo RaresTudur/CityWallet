@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'tranzactii')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--teal)">
+      <span class="eyebrow">📋 Istoric</span>
+      <h1>Tranzacții</h1>
+      <span class="accent-bar"></span>
+    </div>
+  </div>
+
+  <!-- Pure server-side filters via GET params -->
+  <form class="filter-bar" th:action="@{/tranzactii}" action="/tranzactii" method="get">
+    <div class="field">
+      <label class="field__label" for="cat">Categorie</label>
+      <select class="input-box" id="cat" name="categorie">
+        <option value="">Toate</option>
+        <option value="ABONAMENT">Transport</option>
+        <option value="BILET">Evenimente</option>
+        <option value="SGR">SGR</option>
+        <option value="ALIMENTARE">Alimentări</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="from">De la</label>
+      <input class="input-box" type="date" id="from" name="from"/>
+    </div>
+    <div class="field">
+      <label class="field__label" for="to">Până la</label>
+      <input class="input-box" type="date" id="to" name="to"/>
+    </div>
+    <button class="btn" type="submit">Filtrează</button>
+  </form>
+
+  <div class="panel" style="padding: 0">
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Data</th>
+            <th>Descriere</th>
+            <th>Metodă</th>
+            <th>Status</th>
+            <th class="num">Sumă</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="dot dot--ember"></span></td>
+            <td class="mono">20 iun 2026</td>
+            <td>Abonament STB</td>
+            <td class="muted">Portofel</td>
+            <td><span class="badge badge--active">Finalizat</span></td>
+            <td class="num">−45.00</td>
+          </tr>
+          <tr>
+            <td><span class="dot dot--moss"></span></td>
+            <td class="mono">18 iun 2026</td>
+            <td>SGR Kaufland Băneasa</td>
+            <td class="muted">Credit SGR</td>
+            <td><span class="badge badge--active">Finalizat</span></td>
+            <td class="num c-moss">+2.50</td>
+          </tr>
+          <tr>
+            <td><span class="dot dot--violet"></span></td>
+            <td class="mono">15 iun 2026</td>
+            <td>Concert Arena · rândul 12</td>
+            <td class="muted">•••• 4218</td>
+            <td><span class="badge badge--active">Finalizat</span></td>
+            <td class="num">−120.00</td>
+          </tr>
+          <tr>
+            <td><span class="dot dot--ember"></span></td>
+            <td class="mono">14 iun 2026</td>
+            <td>Abonament Metrorex</td>
+            <td class="muted">Portofel</td>
+            <td><span class="badge badge--active">Finalizat</span></td>
+            <td class="num">−80.00</td>
+          </tr>
+          <tr>
+            <td><span class="dot dot--teal"></span></td>
+            <td class="mono">10 iun 2026</td>
+            <td>Alimentare portofel</td>
+            <td class="muted">•••• 4218</td>
+            <td><span class="badge badge--active">Finalizat</span></td>
+            <td class="num c-moss">+200.00</td>
+          </tr>
+          <tr>
+            <td><span class="dot dot--violet"></span></td>
+            <td class="mono">08 iun 2026</td>
+            <td>Teatru TNB</td>
+            <td class="muted">•••• 4218</td>
+            <td><span class="badge badge--pending">În așteptare</span></td>
+            <td class="num">−80.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+</body>
+</html>

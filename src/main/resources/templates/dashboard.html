@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'dashboard')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--teal)">
+      <span class="eyebrow">Portofel</span>
+      <h1>Bună, <span th:text="${userFirstName} ?: 'Rareș'">Rareș</span>.</h1>
+    </div>
+  </div>
+
+  <th:block th:if="${balance != null}">
+
+    <!-- SIGNATURE: the transit card -->
+    <div class="card-stage">
+      <div class="transit-card" data-tilt>
+        <div class="tc__glare"></div>
+
+        <div class="tc__top">
+          <span class="tc__network">CityWallet · Transit</span>
+          <span class="tc__chip" aria-hidden="true"></span>
+        </div>
+
+        <div class="tc__balance">
+          <span class="label">Sold disponibil</span>
+          <span class="tc__amount">
+            <span th:text="${balance}">247.80</span><span class="cur">RON</span>
+          </span>
+        </div>
+
+        <div class="tc__bottom">
+          <span class="tc__name" th:text="${userName}">Rareș Tudur</span>
+          <span class="tc__since">din 2024</span>
+        </div>
+
+        <div class="tc__stripe" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="action-row" style="margin-top: var(--s-5)">
+      <a class="btn btn--primary" th:href="@{/profil}" href="/profil">+ Alimentează</a>
+      <a class="btn btn--ember" th:href="@{/abonamente/nou}" href="/abonamente/nou">🚌 Abonament</a>
+      <a class="btn btn--violet" th:href="@{/evenimente}" href="/evenimente">🎫 Bilet</a>
+      <a class="btn btn--moss" th:href="@{/sgr}" href="/sgr">♻️ SGR</a>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="stat-grid section">
+      <div class="stat">
+        <div class="stat__value c-ember">2</div>
+        <div class="stat__label">Abonamente active</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value c-violet">3</div>
+        <div class="stat__label">Bilete viitoare</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value c-moss mono">+18.50</div>
+        <div class="stat__label">SGR luna aceasta</div>
+      </div>
+    </div>
+
+    <!-- Recent transactions -->
+    <div class="section">
+      <div class="section__head">
+        <h2>Tranzacții recente</h2>
+        <a class="muted" th:href="@{/tranzactii}" href="/tranzactii" style="font-size: var(--t-sm)">Vezi toate →</a>
+      </div>
+
+      <div class="panel" style="padding: var(--s-2) var(--s-4)">
+        <div class="txn-list">
+
+          <div class="txn">
+            <span class="txn__icon"><span class="dot dot--ember"></span>🚌</span>
+            <span><span class="txn__label">Abonament STB</span><br/>
+                  <span class="txn__sub">Transport lunar</span></span>
+            <span class="txn__date">20 iun</span>
+            <span class="txn__amount mono">−45.00</span>
+          </div>
+
+          <div class="txn">
+            <span class="txn__icon"><span class="dot dot--moss"></span>♻️</span>
+            <span><span class="txn__label">SGR Kaufland</span><br/>
+                  <span class="txn__sub">Băneasa</span></span>
+            <span class="txn__date">18 iun</span>
+            <span class="txn__amount txn__amount--in mono">+2.50</span>
+          </div>
+
+          <div class="txn">
+            <span class="txn__icon"><span class="dot dot--violet"></span>🎫</span>
+            <span><span class="txn__label">Concert Arena</span><br/>
+                  <span class="txn__sub">Romexpo · rândul 12</span></span>
+            <span class="txn__date">15 iun</span>
+            <span class="txn__amount mono">−120.00</span>
+          </div>
+
+          <div class="txn">
+            <span class="txn__icon"><span class="dot dot--ember"></span>🚇</span>
+            <span><span class="txn__label">Abonament Metrorex</span><br/>
+                  <span class="txn__sub">Transport lunar</span></span>
+            <span class="txn__date">14 iun</span>
+            <span class="txn__amount mono">−80.00</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </th:block>
+
+  <!-- Empty state — no wallet enrolled -->
+  <div class="panel section" th:unless="${balance != null}" style="text-align: center; padding: var(--s-8) var(--s-4)">
+    <p class="muted" style="margin-bottom: var(--s-4)">Nu ai niciun portofel înrolat încă.</p>
+    <a class="btn btn--primary" th:href="@{/profil}" href="/profil">Înrolează un card</a>
+  </div>
+
+</section>
+</body>
+</html>

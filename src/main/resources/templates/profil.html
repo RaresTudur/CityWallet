@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'profil')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--teal)">
+      <span class="eyebrow">⚙️ Cont</span>
+      <h1>Profil</h1>
+      <span class="accent-bar"></span>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <!-- Left: editable details -->
+    <div class="panel">
+      <h3 style="margin-bottom: var(--s-5)">Datele tale</h3>
+      <form th:action="@{/profil}" action="/profil" method="post">
+        <div class="auth__row" style="display:grid; grid-template-columns:1fr 1fr; gap: var(--s-4)">
+          <div class="field">
+            <label class="field__label" for="firstName">Prenume</label>
+            <input class="input-box" type="text" id="firstName" name="firstName"
+                   th:value="${userFirstName} ?: 'Rareș'" value="Rareș"/>
+          </div>
+          <div class="field">
+            <label class="field__label" for="lastName">Nume</label>
+            <input class="input-box" type="text" id="lastName" name="lastName"
+                   th:value="${userLastName} ?: 'Tudur'" value="Tudur"/>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="phone">Telefon</label>
+          <input class="input-box" type="tel" id="phone" name="phoneNumber"
+                 th:value="${userPhone}" value="0722 123 456"/>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pemail">Email</label>
+          <input class="input-box" type="email" id="pemail" name="email"
+                 th:value="${userEmail} ?: 'rares@oras.ro'" value="rares@oras.ro"/>
+        </div>
+        <button class="btn btn--primary" type="submit">Salvează modificările</button>
+      </form>
+    </div>
+
+    <!-- Right: account actions -->
+    <aside class="panel">
+      <h3 style="margin-bottom: var(--s-5)">Acțiuni cont</h3>
+
+      <a class="btn btn--block" th:href="@{/profil/parola}" href="/profil/parola"
+         style="justify-content: space-between; margin-bottom: var(--s-3)">
+        <span>Schimbă parola</span><span class="muted">→</span>
+      </a>
+
+      <form th:action="@{/logout}" action="/logout" method="post">
+        <button class="btn btn--block" type="submit"
+                style="justify-content: space-between; color: var(--danger);
+                       border-color: rgba(248,113,122,0.3)">
+          <span>Deconectare</span><span aria-hidden="true">⏻</span>
+        </button>
+      </form>
+
+      <div class="auth__rule" style="margin: var(--s-5) 0"></div>
+      <span class="eyebrow">Membru din</span>
+      <p class="mono" style="margin-top: var(--s-2)">2024 · cont verificat</p>
+    </aside>
+
+  </div>
+
+</section>
+</body>
+</html>

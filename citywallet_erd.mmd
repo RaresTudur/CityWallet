@@ -3,7 +3,8 @@ erDiagram
     uuid id PK
     string email
     string password_hash
-    string full_name
+    string first_name
+    string last_name
     string phone_number
     string role
     timestamp created_at
@@ -11,18 +12,21 @@ erDiagram
   WALLET {
     uuid id PK
     uuid user_id FK
+  }
+  CARD {
+    uuid id PK
+    uuid wallet_id FK
+    string type
     decimal balance
     string currency
     timestamp updated_at
   }
   TRANZACTIE {
     uuid id PK
-    uuid wallet_id FK
+    uuid card_id FK
     decimal amount
     string type
     string category
-    string payment_method
-    string card_last_four
     string status
     string description
     timestamp created_at
@@ -73,7 +77,8 @@ erDiagram
   }
 
   APP_USER ||--|| WALLET : "are"
-  WALLET ||--o{ TRANZACTIE : "genereaza"
+  WALLET ||--o{ CARD : "contine"
+  CARD ||--o{ TRANZACTIE : "genereaza"
   APP_USER ||--o{ ABONAMENT : "detine"
   APP_USER ||--o{ BILET : "cumpara"
   APP_USER ||--o{ CHITANTA_SGR : "colecteaza"

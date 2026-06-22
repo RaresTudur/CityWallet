@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'evenimente')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--violet)">
+      <span class="eyebrow">🎫 Evenimente</span>
+      <h1>Ce e în oraș</h1>
+      <span class="accent-bar"></span>
+    </div>
+  </div>
+
+  <nav class="tabs" style="--accent: var(--violet)">
+    <a class="tab is-active" th:href="@{/evenimente}" href="/evenimente">Evenimente</a>
+    <a class="tab" th:href="@{/bilete}" href="/bilete">Biletele mele</a>
+  </nav>
+
+  <div class="poster-grid">
+
+    <article class="poster">
+      <div class="poster__art">♪</div>
+      <div class="poster__body">
+        <div class="poster__name">Subcarpați Live</div>
+        <div class="poster__meta">Arenele Romane · 28 iun, 20:00</div>
+        <div class="poster__foot">
+          <span class="price-chip mono">120 RON</span>
+          <span class="poster__meta">42 locuri</span>
+        </div>
+        <form th:action="@{/bilete}" action="/bilete" method="post">
+          <input type="hidden" name="evenimentId" value="1"/>
+          <button class="btn btn--violet btn--block" type="submit" style="margin-top: var(--s-2)">Cumpără bilet</button>
+        </form>
+      </div>
+    </article>
+
+    <article class="poster">
+      <div class="poster__art">◈</div>
+      <div class="poster__body">
+        <div class="poster__name">Noaptea Muzeelor</div>
+        <div class="poster__meta">Centru Vechi · 12 iul, 18:00</div>
+        <div class="poster__foot">
+          <span class="price-chip mono">35 RON</span>
+          <span class="poster__meta">210 locuri</span>
+        </div>
+        <form th:action="@{/bilete}" action="/bilete" method="post">
+          <input type="hidden" name="evenimentId" value="2"/>
+          <button class="btn btn--violet btn--block" type="submit" style="margin-top: var(--s-2)">Cumpără bilet</button>
+        </form>
+      </div>
+    </article>
+
+    <article class="poster">
+      <div class="poster__art">▲</div>
+      <div class="poster__body">
+        <div class="poster__name">Teatru: Furtuna</div>
+        <div class="poster__meta">TNB · 19 iul, 19:30</div>
+        <div class="poster__foot">
+          <span class="price-chip mono">80 RON</span>
+          <span class="poster__meta" style="color: var(--amber)">6 locuri</span>
+        </div>
+        <form th:action="@{/bilete}" action="/bilete" method="post">
+          <input type="hidden" name="evenimentId" value="3"/>
+          <button class="btn btn--violet btn--block" type="submit" style="margin-top: var(--s-2)">Cumpără bilet</button>
+        </form>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+</body>
+</html>

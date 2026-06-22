@@ -1,0 +1,25 @@
+# Build output
+build/
+out/
+target/
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# macOS
+.DS_Store
+
+# Secrets / local config
+src/main/resources/application-local.properties
+
+# Logs
+*.log
+logs/
