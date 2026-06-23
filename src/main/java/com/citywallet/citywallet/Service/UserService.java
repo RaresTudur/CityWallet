@@ -1,12 +1,15 @@
 package com.citywallet.citywallet.Service;
 
 import com.citywallet.citywallet.domain.AppUser;
+import com.citywallet.citywallet.domain.Wallet;
+import com.citywallet.citywallet.dto.CardCreateDto;
 import com.citywallet.citywallet.dto.RegisterDto;
+import com.citywallet.citywallet.exception.ResourceNotFoundException;
 import com.citywallet.citywallet.repository.AppUserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -25,6 +28,13 @@ public class UserService implements UserDetailsService
     private final WalletService walletService;
     private final AppUserRepository appUserRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public AppUser getCurrentUser()
+    {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        return appUserRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
 
     public void register(RegisterDto registerDto)
     {
@@ -46,7 +56,6 @@ public class UserService implements UserDetailsService
         appUser.setPhoneNumber(registerDto.getPhoneNumber());
         appUser.setRole("user".toUpperCase());
         appUser.setCreatedAt(LocalDateTime.now());
-        log.warn(String.format("Register request: %s", appUser));
         try
         {
             appUserRepository.save(appUser);
@@ -57,6 +66,7 @@ public class UserService implements UserDetailsService
         }
         walletService.createWallet(appUser);
     }
+
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException

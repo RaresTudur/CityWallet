@@ -11,22 +11,29 @@
     </div>
   </div>
 
-  <th:block th:if="${balance != null}">
+  <div th:if="${errorMessage}" class="alert alert-danger">
+    <span th:text="${errorMessage}"></span>
+  </div>
 
-    <!-- SIGNATURE: the transit card -->
+  <th:block th:if="${not #lists.isEmpty(wallet.getCards())}">
+
     <div class="card-stage">
-      <div class="transit-card" data-tilt>
+      <div class="transit-card" data-tilt th:each="card : ${wallet.getCards()}">
         <div class="tc__glare"></div>
 
         <div class="tc__top">
-          <span class="tc__network">CityWallet · Transit</span>
+          <span class="tc__network"
+                th:text="'CityWallet · ' + ${card.type}">
+            CityWallet · PAYMENT
+          </span>
           <span class="tc__chip" aria-hidden="true"></span>
         </div>
 
         <div class="tc__balance">
           <span class="label">Sold disponibil</span>
           <span class="tc__amount">
-            <span th:text="${balance}">247.80</span><span class="cur">RON</span>
+            <span th:text="${card.balance}">0.00</span>
+            <span class="cur" th:text="${card.currency}">RON</span>
           </span>
         </div>
 
@@ -40,7 +47,7 @@
     </div>
 
     <div class="action-row" style="margin-top: var(--s-5)">
-      <a class="btn btn--primary" th:href="@{/profil}" href="/profil">+ Alimentează</a>
+      <a class="btn btn--primary" th:href="@{/card/new}" href="/card/new">+ Card nou</a>
       <a class="btn btn--ember" th:href="@{/abonamente/nou}" href="/abonamente/nou">🚌 Abonament</a>
       <a class="btn btn--violet" th:href="@{/evenimente}" href="/evenimente">🎫 Bilet</a>
       <a class="btn btn--moss" th:href="@{/sgr}" href="/sgr">♻️ SGR</a>
@@ -110,10 +117,11 @@
 
   </th:block>
 
-  <!-- Empty state — no wallet enrolled -->
-  <div class="panel section" th:unless="${balance != null}" style="text-align: center; padding: var(--s-8) var(--s-4)">
-    <p class="muted" style="margin-bottom: var(--s-4)">Nu ai niciun portofel înrolat încă.</p>
-    <a class="btn btn--primary" th:href="@{/profil}" href="/profil">Înrolează un card</a>
+  <!-- Empty state — no wallet.getCards() -->
+  <div class="panel section" th:unless="${not #lists.isEmpty(wallet.getCards())}"
+       style="text-align: center; padding: var(--s-8) var(--s-4)">
+    <p class="muted" style="margin-bottom: var(--s-4)">Nu ai niciun card înrolat încă.</p>
+    <a class="btn btn--primary" th:href="@{/card/new}" href="/card/new">+ Adaugă primul card</a>
   </div>
 
 </section>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'wallet')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--teal)">
+      <span class="eyebrow">Portofel</span>
+      <h1>Adaugă card</h1>
+      <span class="accent-bar"></span>
+    </div>
+  </div>
+
+  <div th:if="${errorMessage}" class="alert alert-danger">
+    <span th:text="${errorMessage}"></span>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <form th:action="@{/card}" th:object="${cardCreateDto}" action="/card" method="post">
+
+        <div class="field">
+          <span class="field__label">Tip card</span>
+          <div class="chip-group" role="radiogroup" aria-label="Tip card">
+            <label class="chip">
+              <input type="radio" th:field="*{type}" value="PAYMENT" checked/>
+              💳 Payment
+            </label>
+            <label class="chip">
+              <input type="radio" th:field="*{type}" value="STB"/>
+              🚌 STB
+            </label>
+            <label class="chip">
+              <input type="radio" th:field="*{type}" value="METROREX"/>
+              🚇 Metrorex
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="initialBalance">Sold inițial</label>
+          <input class="input-box" type="number" id="initialBalance"
+                 th:field="*{initialBalance}" min="0" step="0.01" placeholder="0.00"/>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Monedă</span>
+          <div class="chip-group" role="radiogroup" aria-label="Monedă">
+            <label class="chip">
+              <input type="radio" th:field="*{currency}" value="RON" checked/>
+              RON
+            </label>
+            <label class="chip">
+              <input type="radio" th:field="*{currency}" value="EUR"/>
+              EUR
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit" style="margin-top: var(--s-2)">
+          Adaugă card
+        </button>
+
+      </form>
+    </div>
+
+    <aside class="panel">
+      <span class="eyebrow">Info</span>
+      <h3 style="margin: var(--s-3) 0">Ce tip de card?</h3>
+      <div class="txn" style="grid-template-columns: 1fr; padding-left: 0; padding-right: 0; border-bottom: none">
+        <p class="muted" style="font-size: var(--t-sm)">
+          <strong>Payment</strong> — card standard pentru orice plată în aplicație.
+        </p>
+        <p class="muted" style="font-size: var(--t-sm); margin-top: var(--s-3)">
+          <strong>STB</strong> — card pentru abonamente și bilete de autobuz, tram și troleibuz.
+        </p>
+        <p class="muted" style="font-size: var(--t-sm); margin-top: var(--s-3)">
+          <strong>Metrorex</strong> — card dedicat exclusiv pentru abonamente de metrou.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+</section>
+</body>
+</html>

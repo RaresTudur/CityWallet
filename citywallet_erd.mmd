@@ -16,7 +16,7 @@ erDiagram
   CARD {
     uuid id PK
     uuid wallet_id FK
-    string type
+    string type "PAYMENT | STB | METROREX"
     decimal balance
     string currency
     timestamp updated_at
@@ -35,7 +35,7 @@ erDiagram
     uuid id PK
     uuid user_id FK
     uuid tranzactie_id FK
-    string tip
+    string tip "BUS | TRAM | METRO"
     date valid_from
     date valid_until
     string status

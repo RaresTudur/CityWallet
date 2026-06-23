@@ -6,5 +6,5 @@ import java.util.List;
 import java.util.UUID;
 
 public interface TranzactieRepository extends JpaRepository<Tranzactie, UUID> {
-    List<Tranzactie> findByWalletIdOrderByCreatedAtDesc(UUID walletId);
+    List<Tranzactie> findByCardIdOrderByCreatedAtDesc(UUID cardId);
 }
