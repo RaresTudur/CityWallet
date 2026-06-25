@@ -27,7 +27,6 @@
 
   <div class="auth__rule"></div>
 
-  <!-- Spring Security posts to /login by default -->
   <form th:action="@{/login}" action="/login" method="post">
     <div th:if="${param.error}" class="auth__alert" role="alert">
       Email sau parolă greșite.
@@ -46,6 +45,11 @@
       <label class="field__label" for="password">Parolă</label>
       <input class="field__input" type="password" id="password" name="password"
              autocomplete="current-password" placeholder="••••••••" required/>
+    </div>
+
+    <div class="field" style="flex-direction: row; align-items: center; gap: var(--s-2); margin-top: var(--s-1)">
+      <input type="checkbox" id="remember-me" name="remember-me" style="width: 1rem; height: 1rem; cursor: pointer"/>
+      <label for="remember-me" style="margin: 0; font-weight: 400; cursor: pointer">Ține-mă minte 7 zile</label>
     </div>
 
     <button class="btn btn--primary btn--block" type="submit" style="margin-top: var(--s-2)">

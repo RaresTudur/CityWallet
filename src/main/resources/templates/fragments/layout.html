@@ -1,11 +1,4 @@
 <!DOCTYPE html>
-<!--
-  Master layout. Pages render via:
-    <html th:replace="~{fragments/layout :: page(~{::section}, 'dashboard')}">
-      <body><section> ...page content... </section></body>
-    </html>
-  Args:  content = the page's <section>,  active = nav key for highlighting.
--->
 <html lang="ro" xmlns:th="http://www.thymeleaf.org"
       th:fragment="page(content, active)">
 <head>
@@ -25,7 +18,6 @@
 <body>
 <div class="app">
 
-  <!-- Sidebar: icon-only, each icon carries its domain color via --accent -->
   <aside class="sidebar">
     <a class="sidebar__brand" th:href="@{/dashboard}" href="/dashboard" aria-label="CityWallet">C</a>
     <nav class="nav" aria-label="Principal">
@@ -33,6 +25,11 @@
          th:classappend="${active == 'dashboard'} ? 'is-active'"
          style="--accent: var(--teal)">
         <span aria-hidden="true">🏠</span><span class="nav__label">Acasă</span>
+      </a>
+      <a class="nav__item" th:href="@{/cards}" href="/cards"
+         th:classappend="${active == 'cards'} ? 'is-active'"
+         style="--accent: var(--teal)">
+        <span aria-hidden="true">💳</span><span class="nav__label">Carduri</span>
       </a>
       <a class="nav__item" th:href="@{/abonamente}" href="/abonamente"
          th:classappend="${active == 'abonamente'} ? 'is-active'"
@@ -55,10 +52,10 @@
         <span aria-hidden="true">📋</span><span class="nav__label">Tranzacții</span>
       </a>
       <span class="nav__spacer"></span>
-      <a class="nav__item" th:href="@{/profil}" href="/profil"
-         th:classappend="${active == 'profil'} ? 'is-active'"
-         style="--accent: var(--teal)">
-        <span aria-hidden="true">⚙️</span><span class="nav__label">Setări</span>
+      <a class="nav__item" th:if="${isAdmin}" th:href="@{/admin}" href="/admin"
+         th:classappend="${active == 'admin'} ? 'is-active'"
+         style="--accent: var(--danger, #f87171)">
+        <span aria-hidden="true">🛡️</span><span class="nav__label">Admin</span>
       </a>
     </nav>
   </aside>
@@ -70,17 +67,18 @@
         <button class="icon-btn" type="button" aria-label="Notificări">🔔</button>
         <a class="user-chip" th:href="@{/profil}" href="/profil">
           <span class="user-chip__avatar"
-                th:text="${userInitials} ?: 'RT'">RT</span>
+                th:text="${userInitials} ?: 'JD'">JD</span>
           <span class="user-chip__name"
-                th:text="${userName} ?: 'Rareș Tudur'">Rareș Tudur</span>
+                th:text="${userName} ?: 'John Doe'">John Doe</span>
           <span class="muted" aria-hidden="true">▾</span>
         </a>
       </div>
     </header>
 
     <main class="content">
+      <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+      <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
       <th:block th:replace="${content}">
-        <!-- page content is injected here -->
       </th:block>
     </main>
   </div>

@@ -33,9 +33,21 @@ public class Card {
     @Column(name = "currency", nullable = false)
     private String currency;
 
+    @Column(name = "card_number")
+    private String cardNumber;
+
+    @Column(name = "card_holder")
+    private String cardHolder;
+
+    @Column(name = "expiry_month")
+    private Integer expiryMonth;
+
+    @Column(name = "expiry_year")
+    private Integer expiryYear;
+
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "card", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "card", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Tranzactie> tranzactii = new ArrayList<>();
 }

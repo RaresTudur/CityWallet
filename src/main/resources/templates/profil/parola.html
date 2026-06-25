@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'profil')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--teal)">
+      <span class="eyebrow">⚙️ Cont</span>
+      <h1>Schimbă parola</h1>
+      <span class="accent-bar"></span>
+    </div>
+    <a class="btn" th:href="@{/profil}">← Înapoi la profil</a>
+  </div>
+
+  <div th:if="${errorMessage}" class="alert alert-danger" style="margin-bottom: var(--s-4)">
+    <span th:text="${errorMessage}"></span>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <form th:action="@{/profil/parola}" th:object="${changePasswordDto}" method="post">
+
+        <div class="field">
+          <label class="field__label" for="oldPassword">Parola curentă</label>
+          <input class="input-box" th:classappend="${#fields.hasErrors('oldPassword')} ? 'input-box--error'"
+                 type="password" id="oldPassword" th:field="*{oldPassword}"
+                 autocomplete="current-password" required/>
+          <span class="field__error" th:if="${#fields.hasErrors('oldPassword')}" th:errors="*{oldPassword}"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="newPassword">Parola nouă</label>
+          <input class="input-box" th:classappend="${#fields.hasErrors('newPassword')} ? 'input-box--error'"
+                 type="password" id="newPassword" th:field="*{newPassword}"
+                 autocomplete="new-password" required minlength="8"/>
+          <span class="field__error" th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="confirmPassword">Confirmă parola nouă</label>
+          <input class="input-box" th:classappend="${#fields.hasErrors('confirmPassword')} ? 'input-box--error'"
+                 type="password" id="confirmPassword" th:field="*{confirmPassword}"
+                 autocomplete="new-password" required minlength="8"/>
+          <span class="field__error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+        </div>
+
+        <span class="field__error" th:if="${#fields.hasErrors('passwordMatch')}" th:errors="*{passwordMatch}"></span>
+
+        <button class="btn btn--primary btn--block" type="submit" style="margin-top: var(--s-2)">
+          Schimbă parola
+        </button>
+
+      </form>
+    </div>
+
+    <aside class="panel">
+      <span class="eyebrow">Cerințe parolă</span>
+      <ul class="muted" style="font-size: var(--t-sm); margin-top: var(--s-3); padding-left: var(--s-4); line-height: 1.8">
+        <li>Minimum 8 caractere</li>
+        <li>Parola curentă este necesară pentru confirmare</li>
+        <li>Parola nouă și confirmarea trebuie să coincidă</li>
+      </ul>
+    </aside>
+  </div>
+
+</section>
+</body>
+</html>

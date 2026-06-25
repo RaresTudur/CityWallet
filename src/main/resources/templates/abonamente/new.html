@@ -12,27 +12,50 @@
     </div>
   </div>
 
+  <div th:if="${error}" class="alert alert-danger">
+    <span th:text="${error}"></span>
+  </div>
+
   <div class="cols">
     <div class="panel">
-      <form th:action="@{/abonamente}" action="/abonamente" method="post">
+      <form th:action="@{/abonamente}" th:object="${abonamentCreateDto}" action="/abonamente" method="post">
 
         <div class="field">
           <span class="field__label">Tip abonament</span>
           <div class="chip-group" role="radiogroup" aria-label="Tip abonament">
-            <label class="chip"><input type="radio" name="tip" value="BUS" checked/>🚌 Bus</label>
-            <label class="chip"><input type="radio" name="tip" value="METRO"/>🚇 Metro</label>
-            <label class="chip"><input type="radio" name="tip" value="TRAM"/>🚊 Tram</label>
+            <label class="chip">
+              <input type="radio" th:field="*{type}" value="BUS" required/>🚌 Bus
+            </label>
+            <label class="chip">
+              <input type="radio" th:field="*{type}" value="METRO"/>🚇 Metro
+            </label>
+            <label class="chip">
+              <input type="radio" th:field="*{type}" value="TRAM"/>🚊 Tram
+            </label>
           </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="cardId">Card de plată</label>
+          <select class="input-box" id="cardId" th:field="*{cardId}">
+            <option th:each="c : ${cards}"
+                    th:value="${c.id}"
+                    th:text="${c.type + ' — ' + c.balance + ' ' + c.currency}"
+                    th:attr="data-type=${c.type},data-balance=${c.balance}">
+            </option>
+          </select>
         </div>
 
         <div class="auth__row" style="display:grid; grid-template-columns:1fr 1fr; gap: var(--s-4)">
           <div class="field">
-            <label class="field__label" for="validFrom">Valabil de la</label>
-            <input class="input-box" type="date" id="validFrom" name="validFrom"/>
+            <label class="field__label">Valabil de la</label>
+            <input class="input-box" type="text" readonly
+                   th:value="${#temporals.format(validFrom, 'dd/MM/yyyy')}"/>
           </div>
           <div class="field">
-            <label class="field__label" for="validUntil">Până la</label>
-            <input class="input-box" type="date" id="validUntil" name="validUntil"/>
+            <label class="field__label">Până la</label>
+            <input class="input-box" type="text" readonly
+                   th:value="${#temporals.format(validUntil, 'dd/MM/yyyy')}"/>
           </div>
         </div>
 
@@ -48,14 +71,56 @@
       <div class="txn" style="grid-template-columns: 1fr auto; padding-left: 0; padding-right: 0">
         <span class="muted">Preț</span><span class="mono">45.00 RON</span>
       </div>
+      <div class="txn" style="grid-template-columns: 1fr auto; padding-left: 0; padding-right: 0">
+        <span class="muted">Sold card</span><span class="mono" id="soldCard">—</span>
+      </div>
       <div class="txn" style="grid-template-columns: 1fr auto; padding-left: 0; padding-right: 0; border-bottom: none">
-        <span class="muted">Sold după plată</span><span class="mono">202.80 RON</span>
+        <span class="muted">Sold după plată</span><span class="mono" id="soldDupa">—</span>
       </div>
       <p class="muted" style="font-size: var(--t-xs); margin-top: var(--s-3)">
-        Suma se scade din portofel și generează o tranzacție.
+        Suma se scade din cardul selectat și generează o tranzacție.
       </p>
     </aside>
   </div>
+
+  <script>
+    const PRICE = 45.00;
+    const typeInputs = document.querySelectorAll('input[name="type"]');
+    const cardSelect = document.getElementById('cardId');
+    const soldCardEl = document.getElementById('soldCard');
+    const soldDupaEl = document.getElementById('soldDupa');
+
+    function eligibil(cardType, tipAbonament) {
+      if (tipAbonament === 'BUS' || tipAbonament === 'TRAM') return cardType === 'STB' || cardType === 'PAYMENT';
+      if (tipAbonament === 'METRO') return cardType === 'METROREX' || cardType === 'PAYMENT';
+      return false;
+    }
+
+    function updateCards() {
+      const tip = document.querySelector('input[name="type"]:checked')?.value;
+      let firstVisible = null;
+      Array.from(cardSelect.options).forEach(opt => {
+        const ct = opt.getAttribute('data-type');
+        opt.hidden = !eligibil(ct, tip);
+        if (!opt.hidden && !firstVisible) firstVisible = opt.value;
+      });
+      const current = cardSelect.options[cardSelect.selectedIndex];
+      if (!current || current.hidden) cardSelect.value = firstVisible;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const sel = cardSelect.options[cardSelect.selectedIndex];
+      if (!sel) return;
+      const balance = parseFloat(sel.getAttribute('data-balance')) || 0;
+      soldCardEl.textContent = balance.toFixed(2) + ' RON';
+      soldDupaEl.textContent = (balance - PRICE).toFixed(2) + ' RON';
+    }
+
+    typeInputs.forEach(i => i.addEventListener('change', updateCards));
+    cardSelect.addEventListener('change', updateSummary);
+    updateCards();
+  </script>
 
 </section>
 </body>

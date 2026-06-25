@@ -14,7 +14,6 @@
 
   <div class="cols">
 
-    <!-- Left: editable details -->
     <div class="panel">
       <h3 style="margin-bottom: var(--s-5)">Datele tale</h3>
       <form th:action="@{/profil}" action="/profil" method="post">
@@ -22,12 +21,12 @@
           <div class="field">
             <label class="field__label" for="firstName">Prenume</label>
             <input class="input-box" type="text" id="firstName" name="firstName"
-                   th:value="${userFirstName} ?: 'Rareș'" value="Rareș"/>
+                   th:value="${userFirstName} ?: 'John'" value="John" required minlength="2" maxlength="50"/>
           </div>
           <div class="field">
             <label class="field__label" for="lastName">Nume</label>
             <input class="input-box" type="text" id="lastName" name="lastName"
-                   th:value="${userLastName} ?: 'Tudur'" value="Tudur"/>
+                   th:value="${userLastName} ?: 'Doe'" value="Doe" required minlength="2" maxlength="50"/>
           </div>
         </div>
         <div class="field">
@@ -38,13 +37,12 @@
         <div class="field">
           <label class="field__label" for="pemail">Email</label>
           <input class="input-box" type="email" id="pemail" name="email"
-                 th:value="${userEmail} ?: 'rares@oras.ro'" value="rares@oras.ro"/>
+                 th:value="${userEmail} ?: 'john@oras.ro'" value="john@oras.ro" required/>
         </div>
         <button class="btn btn--primary" type="submit">Salvează modificările</button>
       </form>
     </div>
 
-    <!-- Right: account actions -->
     <aside class="panel">
       <h3 style="margin-bottom: var(--s-5)">Acțiuni cont</h3>
 
@@ -63,7 +61,7 @@
 
       <div class="auth__rule" style="margin: var(--s-5) 0"></div>
       <span class="eyebrow">Membru din</span>
-      <p class="mono" style="margin-top: var(--s-2)">2024 · cont verificat</p>
+      <p class="mono" style="margin-top: var(--s-2)">2026</p>
     </aside>
 
   </div>

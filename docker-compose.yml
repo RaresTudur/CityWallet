@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: citywallet_dev
+      POSTGRES_USER: citywallet
+      POSTGRES_PASSWORD: citywallet
+    ports:
+      - "5432:5432"
+    volumes:
+      - citywallet_pgdata:/var/lib/postgresql/data
+
+volumes:
+  citywallet_pgdata:

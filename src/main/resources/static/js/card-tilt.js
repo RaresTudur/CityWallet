@@ -5,7 +5,7 @@
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   if (reduce || !finePointer) return;
 
-  const MAX = 6; // degrees — the brief's 6° tilt
+  const MAX = 6;@
 
   document.querySelectorAll("[data-tilt]").forEach((card) => {
     const glare = card.querySelector(".tc__glare");

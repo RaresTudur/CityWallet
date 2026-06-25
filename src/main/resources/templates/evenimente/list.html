@@ -10,63 +10,70 @@
       <h1>Ce e în oraș</h1>
       <span class="accent-bar"></span>
     </div>
+    <div style="display:flex; gap: var(--s-3)">
+      <a class="btn" th:href="@{/evenimente(page=0,size=9,sort='eventDate,asc')}">↑ Data</a>
+      <a class="btn" th:href="@{/evenimente(page=0,size=9,sort='price,asc')}">↑ Preț</a>
+    </div>
   </div>
 
   <nav class="tabs" style="--accent: var(--violet)">
-    <a class="tab is-active" th:href="@{/evenimente}" href="/evenimente">Evenimente</a>
-    <a class="tab" th:href="@{/bilete}" href="/bilete">Biletele mele</a>
+    <a class="tab is-active" th:href="@{/evenimente}">Evenimente</a>
+    <a class="tab" th:href="@{/bilete}">Biletele mele</a>
   </nav>
 
-  <div class="poster-grid">
+  <div th:if="${not #lists.isEmpty(allTags)}" style="display:flex; flex-wrap:wrap; gap: var(--s-2); margin-bottom: var(--s-4)">
+    <a th:href="@{/evenimente}" th:class="${selectedTagId == null} ? 'btn btn--violet' : 'btn'">Toate</a>
+    <a th:each="t : ${allTags}"
+       th:href="@{/evenimente(tagId=${t.id})}"
+       th:class="${t.id == selectedTagId} ? 'btn btn--violet' : 'btn'"
+       th:text="${t.name}">Tag</a>
+  </div>
 
-    <article class="poster">
-      <div class="poster__art">♪</div>
+  <div th:if="${#lists.isEmpty(evenimente)}" class="panel" style="text-align:center; padding: var(--s-8)">
+    <p class="muted">Nu există evenimente disponibile momentan.</p>
+  </div>
+
+  <div class="poster-grid" th:unless="${#lists.isEmpty(evenimente)}">
+    <article class="poster" th:each="e : ${evenimente}">
+      <div class="poster__art">🎭</div>
       <div class="poster__body">
-        <div class="poster__name">Subcarpați Live</div>
-        <div class="poster__meta">Arenele Romane · 28 iun, 20:00</div>
-        <div class="poster__foot">
-          <span class="price-chip mono">120 RON</span>
-          <span class="poster__meta">42 locuri</span>
+        <div class="poster__name" th:text="${e.name}">Eveniment</div>
+        <div class="poster__meta"
+             th:text="${e.location} + ' · ' + ${#temporals.format(e.eventDate, 'dd MMM, HH:mm')}">
+          Locație · Data
         </div>
-        <form th:action="@{/bilete}" action="/bilete" method="post">
-          <input type="hidden" name="evenimentId" value="1"/>
-          <button class="btn btn--violet btn--block" type="submit" style="margin-top: var(--s-2)">Cumpără bilet</button>
-        </form>
+        <div th:if="${not #lists.isEmpty(e.tagNames)}" style="display:flex; flex-wrap:wrap; gap: var(--s-1); margin-bottom: var(--s-2)">
+          <span th:each="tag : ${e.tagNames}" class="badge" th:text="${tag}">Tag</span>
+        </div>
+        <div class="poster__foot">
+          <span class="price-chip mono" th:text="${e.price} + ' RON'">0 RON</span>
+          <span class="poster__meta"
+                th:text="${e.availableSeats} + ' locuri'"
+                th:style="${e.availableSeats <= 10} ? 'color: var(--amber)'">N locuri</span>
+        </div>
+        <a class="btn btn--violet btn--block" th:href="@{/bilete/new(evenimentId=${e.id})}"
+           th:if="${e.availableSeats > 0}" style="margin-top: var(--s-2)">
+          Cumpără bilet
+        </a>
+        <span class="btn btn--block" th:unless="${e.availableSeats > 0}"
+              style="margin-top: var(--s-2); opacity:.5; pointer-events:none">
+          Locuri epuizate
+        </span>
       </div>
     </article>
+  </div>
 
-    <article class="poster">
-      <div class="poster__art">◈</div>
-      <div class="poster__body">
-        <div class="poster__name">Noaptea Muzeelor</div>
-        <div class="poster__meta">Centru Vechi · 12 iul, 18:00</div>
-        <div class="poster__foot">
-          <span class="price-chip mono">35 RON</span>
-          <span class="poster__meta">210 locuri</span>
-        </div>
-        <form th:action="@{/bilete}" action="/bilete" method="post">
-          <input type="hidden" name="evenimentId" value="2"/>
-          <button class="btn btn--violet btn--block" type="submit" style="margin-top: var(--s-2)">Cumpără bilet</button>
-        </form>
-      </div>
-    </article>
-
-    <article class="poster">
-      <div class="poster__art">▲</div>
-      <div class="poster__body">
-        <div class="poster__name">Teatru: Furtuna</div>
-        <div class="poster__meta">TNB · 19 iul, 19:30</div>
-        <div class="poster__foot">
-          <span class="price-chip mono">80 RON</span>
-          <span class="poster__meta" style="color: var(--amber)">6 locuri</span>
-        </div>
-        <form th:action="@{/bilete}" action="/bilete" method="post">
-          <input type="hidden" name="evenimentId" value="3"/>
-          <button class="btn btn--violet btn--block" type="submit" style="margin-top: var(--s-2)">Cumpără bilet</button>
-        </form>
-      </div>
-    </article>
-
+  <div th:if="${page.totalPages > 1}" class="pagination" style="margin-top: var(--s-5); display:flex; gap:var(--s-2); justify-content:center">
+    <a th:href="@{/evenimente(page=0, size=${page.size})}"
+       th:class="${page.first} ? 'btn is-disabled' : 'btn'">«</a>
+    <a th:href="@{/evenimente(page=${page.number - 1}, size=${page.size})}"
+       th:class="${page.first} ? 'btn is-disabled' : 'btn'">‹</a>
+    <span class="btn" style="pointer-events:none"
+          th:text="${page.number + 1} + ' / ' + ${page.totalPages}">1 / 3</span>
+    <a th:href="@{/evenimente(page=${page.number + 1}, size=${page.size})}"
+       th:class="${page.last} ? 'btn is-disabled' : 'btn'">›</a>
+    <a th:href="@{/evenimente(page=${page.totalPages - 1}, size=${page.size})}"
+       th:class="${page.last} ? 'btn is-disabled' : 'btn'">»</a>
   </div>
 
 </section>

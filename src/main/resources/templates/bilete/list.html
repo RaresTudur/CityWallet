@@ -10,48 +10,65 @@
       <h1>Biletele mele</h1>
       <span class="accent-bar"></span>
     </div>
+    <div style="display:flex; gap: var(--s-3)">
+      <a th:with="isActive=${sortField == 'purchasedAt'}, nextDir=${(sortField == 'purchasedAt') ? (sortDir == 'DESC' ? 'asc' : 'desc') : 'desc'}"
+         th:class="${isActive} ? 'btn btn--active' : 'btn'"
+         th:href="@{/bilete(page=0, size=${page.size}, sort='purchasedAt,' + ${nextDir})}">
+        Data cumpărării <span th:text="${(sortField == 'purchasedAt') ? (sortDir == 'DESC' ? '↓' : '↑') : '↕'}"></span>
+      </a>
+      <a th:with="isActive=${sortField == 'status'}, nextDir=${(sortField == 'status') ? (sortDir == 'DESC' ? 'asc' : 'desc') : 'asc'}"
+         th:class="${isActive} ? 'btn btn--active' : 'btn'"
+         th:href="@{/bilete(page=0, size=${page.size}, sort='status,' + ${nextDir})}">
+        Status <span th:text="${(sortField == 'status') ? (sortDir == 'DESC' ? '↓' : '↑') : '↕'}"></span>
+      </a>
+    </div>
   </div>
 
   <nav class="tabs" style="--accent: var(--violet)">
-    <a class="tab" th:href="@{/evenimente}" href="/evenimente">Evenimente</a>
-    <a class="tab is-active" th:href="@{/bilete}" href="/bilete">Biletele mele</a>
+    <a class="tab" th:href="@{/evenimente}">Evenimente</a>
+    <a class="tab is-active" th:href="@{/bilete}">Biletele mele</a>
   </nav>
 
-  <div class="poster-grid">
-
-    <article class="poster" style="display:grid; grid-template-columns: 120px 1fr">
-      <div class="poster__art" style="aspect-ratio: auto; font-size: var(--t-xl)">♪</div>
-      <div class="poster__body">
-        <div class="poster__name">Subcarpați Live</div>
-        <div class="poster__meta">Arenele Romane · 28 iun, 20:00</div>
-        <div class="poster__meta">Rândul 12 · Loc 8</div>
-        <span class="badge badge--violet" style="margin-top: var(--s-2); width: fit-content">● Valabil</span>
-      </div>
-    </article>
-
-    <article class="poster" style="display:grid; grid-template-columns: 120px 1fr">
-      <div class="poster__art" style="aspect-ratio: auto; font-size: var(--t-xl)">◈</div>
-      <div class="poster__body">
-        <div class="poster__name">Noaptea Muzeelor</div>
-        <div class="poster__meta">Centru Vechi · 12 iul, 18:00</div>
-        <div class="poster__meta">Acces general</div>
-        <span class="badge badge--violet" style="margin-top: var(--s-2); width: fit-content">● Valabil</span>
-      </div>
-    </article>
-
+  <div th:if="${#lists.isEmpty(bilete)}" class="panel" style="text-align:center; padding: var(--s-8)">
+    <p class="muted">Nu ai niciun bilet încă.</p>
+    <a class="btn btn--violet" th:href="@{/evenimente}" style="margin-top: var(--s-4)">Explorează evenimente</a>
   </div>
 
-  <!-- Ticket detail with QR (shown for a selected bilet) -->
-  <div class="panel section" style="display:flex; align-items:center; gap: var(--s-5); max-width: 460px">
-    <div class="qr qr--lg" aria-label="Cod QR bilet"></div>
-    <div>
-      <span class="eyebrow">Bilet · Subcarpați Live</span>
-      <h3 style="margin: var(--s-2) 0">Rândul 12 · Loc 8</h3>
-      <p class="muted mono" style="font-size: var(--t-xs)">BLT-2026-0F3A-12</p>
-      <p class="muted" style="font-size: var(--t-sm); margin-top: var(--s-2)">
-        Arată codul la intrare.
-      </p>
-    </div>
+  <div class="poster-grid" th:unless="${#lists.isEmpty(bilete)}">
+    <article class="poster" th:each="b : ${bilete}" style="display:grid; grid-template-columns: 120px 1fr">
+      <div class="poster__art" style="aspect-ratio: auto; font-size: var(--t-xl)">🎫</div>
+      <div class="poster__body">
+        <div class="poster__name" th:text="${b.evenimentName}">Eveniment</div>
+        <div class="poster__meta"
+             th:text="${b.evenimentLocation} + ' · ' + ${#temporals.format(b.evenimentDate, 'dd MMM, HH:mm')}">
+          Locație · Data
+        </div>
+        <div class="poster__meta mono" th:text="${b.qrCode != null} ? ${b.qrCode.substring(0, 8)} + '...' : '—'">QR</div>
+        <div style="display:flex; gap: var(--s-2); align-items:center; margin-top: var(--s-2)">
+          <span class="badge badge--violet" th:if="${'VALABIL'.equals(b.status)}">● Valabil</span>
+          <span class="badge badge--expired" th:unless="${'VALABIL'.equals(b.status)}" th:text="${b.status}">Anulat</span>
+          <form th:action="@{/bilete/{id}/cancel(id=${b.id})}" method="post" th:if="${'VALABIL'.equals(b.status)}">
+            <button class="btn" type="submit"
+                    style="font-size: var(--t-xs); color:var(--danger); border-color:rgba(248,113,122,0.3)">
+              Anulează
+            </button>
+          </form>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div th:if="${page.totalPages > 1}" class="pagination" style="margin-top: var(--s-5); display:flex; gap:var(--s-2); justify-content:center">
+    <a th:href="@{/bilete(page=0, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.first} ? 'btn is-disabled' : 'btn'">«</a>
+    <a th:href="@{/bilete(page=${page.number - 1}, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.first} ? 'btn is-disabled' : 'btn'">‹</a>
+    <span class="btn" style="pointer-events:none"
+          th:text="${page.number + 1} + ' / ' + ${page.totalPages}">1 / 3</span>
+    <a th:href="@{/bilete(page=${page.number + 1}, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.last} ? 'btn is-disabled' : 'btn'">›</a>
+    <a th:href="@{/bilete(page=${page.totalPages - 1}, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.last} ? 'btn is-disabled' : 'btn'">»</a>
   </div>
 
 </section>

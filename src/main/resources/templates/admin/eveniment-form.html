@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'admin')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--danger, #f87171)">
+      <span class="eyebrow">🛡️ Admin</span>
+      <h1 th:text="${evenimentId != null} ? 'Editează eveniment' : 'Eveniment nou'">Eveniment</h1>
+      <span class="accent-bar"></span>
+    </div>
+    <a class="btn" th:href="@{/admin/evenimente}">← Înapoi</a>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <form th:action="${evenimentId != null} ? @{/admin/evenimente/{id}(id=${evenimentId})} : @{/admin/evenimente}"
+            th:object="${evenimentCreateDto}" method="post">
+
+        <div class="field">
+          <label class="field__label" for="name">Numele evenimentului</label>
+          <input class="input-box" th:classappend="${#fields.hasErrors('name')} ? 'input-box--error'"
+                 type="text" id="name" th:field="*{name}" placeholder="Concert, Festival, Teatru..." required/>
+          <span class="field__error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="location">Locația</label>
+          <input class="input-box" th:classappend="${#fields.hasErrors('location')} ? 'input-box--error'"
+                 type="text" id="location" th:field="*{location}" placeholder="Arenele Romane, TNB..." required/>
+          <span class="field__error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="eventDate">Data și ora</label>
+          <input class="input-box" th:classappend="${#fields.hasErrors('eventDate')} ? 'input-box--error'"
+                 type="datetime-local" id="eventDate" th:field="*{eventDate}" required/>
+          <span class="field__error" th:if="${#fields.hasErrors('eventDate')}" th:errors="*{eventDate}"></span>
+        </div>
+
+        <div class="auth__row" style="display:grid; grid-template-columns:1fr 1fr; gap: var(--s-4)">
+          <div class="field">
+            <label class="field__label" for="price">Prețul biletului (RON)</label>
+            <input class="input-box" th:classappend="${#fields.hasErrors('price')} ? 'input-box--error'"
+                   type="number" id="price" th:field="*{price}" min="0.01" step="0.01" placeholder="0.00" required/>
+            <span class="field__error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="totalSeats">Număr locuri</label>
+            <input class="input-box" th:classappend="${#fields.hasErrors('totalSeats')} ? 'input-box--error'"
+                   type="number" id="totalSeats" th:field="*{totalSeats}" min="1" placeholder="100" required/>
+            <span class="field__error" th:if="${#fields.hasErrors('totalSeats')}" th:errors="*{totalSeats}"></span>
+          </div>
+        </div>
+
+        <div class="field" th:if="${not #lists.isEmpty(allTags)}">
+          <span class="field__label">Taguri</span>
+          <div class="chip-group" role="group" aria-label="Taguri eveniment">
+            <label class="chip" th:each="t : ${allTags}">
+              <input type="checkbox" th:name="tagIds" th:value="${t.id}"
+                     th:checked="${evenimentCreateDto.tagIds != null and #lists.contains(evenimentCreateDto.tagIds, t.id)}"/>
+              <span th:text="${t.name}">Tag</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit" style="margin-top: var(--s-2)"
+                th:text="${evenimentId != null} ? 'Salvează modificările' : 'Creează evenimentul'">
+          Salvează
+        </button>
+      </form>
+    </div>
+  </div>
+
+</section>
+</body>
+</html>

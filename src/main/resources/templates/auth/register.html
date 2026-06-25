@@ -33,38 +33,45 @@
     <div class="auth__row">
       <div class="field">
         <label class="field__label" for="firstName">Prenume</label>
-        <input class="field__input" type="text" id="firstName" th:field="*{firstName}"
-               name="firstName" placeholder="John" required autofocus/>
+        <input class="field__input" th:classappend="${#fields.hasErrors('firstName')} ? 'field__input--error'"
+               type="text" id="firstName" th:field="*{firstName}" placeholder="John" required autofocus/>
+        <span class="field__error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
       </div>
       <div class="field">
         <label class="field__label" for="lastName">Nume</label>
-        <input class="field__input" type="text" id="lastName" th:field="*{lastName}"
-               name="lastName" placeholder="Doe" required/>
+        <input class="field__input" th:classappend="${#fields.hasErrors('lastName')} ? 'field__input--error'"
+               type="text" id="lastName" th:field="*{lastName}" placeholder="Doe" required/>
+        <span class="field__error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
       </div>
     </div>
 
     <div class="field">
       <label class="field__label" for="email">Email</label>
-      <input class="field__input" type="email" id="email" th:field="*{email}"
-             name="email" autocomplete="email" placeholder="nume@email.ro" required/>
+      <input class="field__input" th:classappend="${#fields.hasErrors('email')} ? 'field__input--error'"
+             type="email" id="email" th:field="*{email}" autocomplete="email" placeholder="nume@email.ro" required/>
+      <span class="field__error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
     </div>
 
     <div class="field">
       <label class="field__label" for="phoneNumber">Telefon</label>
       <input class="field__input" type="tel" id="phoneNumber" th:field="*{phoneNumber}"
-             name="phoneNumber" autocomplete="tel" placeholder="07xx xxx xxx"/>
+             autocomplete="tel" placeholder="07xx xxx xxx"/>
     </div>
 
     <div class="field">
       <label class="field__label" for="rpassword">Parolă</label>
-      <input class="field__input" type="password" id="rpassword" th:field="*{password}"
-             name="password" autocomplete="new-password" placeholder="minim 8 caractere" required/>
+      <input class="field__input" th:classappend="${#fields.hasErrors('password')} ? 'field__input--error'"
+             type="password" id="rpassword" th:field="*{password}"
+             autocomplete="new-password" placeholder="minim 8 caractere" required minlength="8"/>
+      <span class="field__error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
     </div>
 
     <div class="field">
       <label class="field__label" for="confirmPassword">Confirmă parola</label>
-      <input class="field__input" type="password" id="confirmPassword" th:field="*{confirmPassword}"
-             name="confirmPassword" autocomplete="new-password" placeholder="••••••••" required/>
+      <input class="field__input" th:classappend="${#fields.hasErrors('confirmPassword')} ? 'field__input--error'"
+             type="password" id="confirmPassword" th:field="*{confirmPassword}"
+             autocomplete="new-password" placeholder="••••••••" required/>
+      <span class="field__error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
     </div>
 
     <button class="btn btn--primary btn--block" type="submit" style="margin-top: var(--s-2)">

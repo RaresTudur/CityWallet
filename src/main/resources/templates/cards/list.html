@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'cards')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--teal)">
+      <span class="eyebrow">💳 Portofel</span>
+      <h1>Cardurile mele</h1>
+      <span class="accent-bar"></span>
+    </div>
+    <a class="btn btn--primary" th:href="@{/card/new}">+ Card nou</a>
+  </div>
+
+  <div th:if="${#lists.isEmpty(cards)}" class="panel"
+       style="text-align:center; padding: var(--s-8)">
+    <p class="muted" style="margin-bottom: var(--s-4)">Nu ai niciun card înrolat încă.</p>
+    <a class="btn btn--primary" th:href="@{/card/new}">+ Adaugă primul card</a>
+  </div>
+
+  <div th:unless="${#lists.isEmpty(cards)}"
+       style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s-5); margin-top: var(--s-2)">
+
+    <div class="panel" th:each="card : ${cards}"
+         style="padding: var(--s-5); display:flex; flex-direction:column; gap: var(--s-3)">
+
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <span class="muted" style="font-size: var(--t-sm); text-transform: uppercase; letter-spacing: .08em"
+              th:text="'CityWallet · ' + ${card.type}">CityWallet · PAYMENT</span>
+        <span class="badge"
+              th:classappend="${card.type == 'PAYMENT'} ? 'badge--active' : (${card.type == 'STB'} ? 'badge--pending' : 'badge--violet')"
+              th:text="${card.type}">PAYMENT</span>
+      </div>
+
+      <div th:if="${card.maskedNumber != null}">
+        <div class="mono" style="font-size: var(--t-lg); letter-spacing: .12em"
+             th:text="${card.maskedNumber}">•••• •••• •••• 0000</div>
+        <div style="display:flex; justify-content:space-between; margin-top: var(--s-2)">
+          <span class="muted" style="font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em"
+                th:text="${card.cardHolder}">ION POPESCU</span>
+          <span class="mono muted" style="font-size: var(--t-xs)"
+                th:text="${#strings.toString(card.expiryMonth).length() == 1 ? '0' + card.expiryMonth : card.expiryMonth} + '/' + ${card.expiryYear % 100}">
+            12/27
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <div class="muted" style="font-size: var(--t-sm)">Sold disponibil</div>
+        <div class="mono" style="font-size: var(--t-2xl); font-weight: 600; margin-top: var(--s-1)">
+          <span th:text="${#numbers.formatDecimal(card.balance, 1, 2)}">0.00</span>
+          <span class="muted" style="font-size: var(--t-base)" th:text="${card.currency}">RON</span>
+        </div>
+      </div>
+
+      <div class="muted" style="font-size: var(--t-xs)"
+           th:if="${card.updatedAt != null}"
+           th:text="'Actualizat: ' + ${#temporals.format(card.updatedAt, 'dd MMM yyyy, HH:mm')}">
+        Actualizat: —
+      </div>
+
+      <form th:action="@{/card/{id}/topup(id=${card.id})}" method="post"
+            style="display:flex; gap: var(--s-2); margin-top: var(--s-2)">
+        <input class="input-box" type="number" name="amount"
+               min="1" step="0.01" placeholder="Sumă (RON)"
+               style="flex:1" required/>
+        <button class="btn btn--primary" type="submit">Alimentează</button>
+      </form>
+
+      <div style="display:flex; gap: var(--s-2); margin-top: var(--s-2)">
+        <a class="btn" style="flex:1; text-align:center"
+           th:href="@{/abonamente/new}" th:if="${card.type == 'STB' or card.type == 'METROREX'}">
+          Cumpără abonament
+        </a>
+        <a class="btn btn--violet" style="flex:1; text-align:center"
+           th:href="@{/evenimente}" th:if="${card.type == 'PAYMENT'}">
+          Cumpără bilet
+        </a>
+        <form th:action="@{/card/{id}/delete(id=${card.id})}" method="post"
+              onsubmit="return confirm('Ești sigur că vrei să ștergi acest card?')">
+          <button class="btn" type="submit"
+                  style="color: var(--danger); border-color: rgba(248,113,122,0.3)">
+            Șterge
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="muted" style="font-size: var(--t-sm); margin-top: var(--s-5)">
+    Poți adăuga oricâte carduri PAYMENT. STB și METROREX sunt limitate la unul per tip.
+  </p>
+
+</section>
+</body>
+</html>

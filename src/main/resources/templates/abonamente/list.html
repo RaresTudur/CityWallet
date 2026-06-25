@@ -10,58 +10,63 @@
       <h1>Abonamente</h1>
       <span class="accent-bar"></span>
     </div>
-    <a class="btn btn--ember" th:href="@{/abonamente/nou}" href="/abonamente/nou">+ Cumpără abonament</a>
+    <div style="display:flex; gap: var(--s-3); align-items:center">
+      <a th:with="isActive=${sortField == 'validFrom'}, nextDir=${(sortField == 'validFrom') ? (sortDir == 'DESC' ? 'asc' : 'desc') : 'desc'}"
+         th:class="${isActive} ? 'btn btn--active' : 'btn'"
+         th:href="@{/abonamente(page=0, size=${page.size}, sort='validFrom,' + ${nextDir})}">
+        Data <span th:text="${(sortField == 'validFrom') ? (sortDir == 'DESC' ? '↓' : '↑') : '↕'}"></span>
+      </a>
+      <a th:with="isActive=${sortField == 'tip'}, nextDir=${(sortField == 'tip') ? (sortDir == 'DESC' ? 'asc' : 'desc') : 'asc'}"
+         th:class="${isActive} ? 'btn btn--active' : 'btn'"
+         th:href="@{/abonamente(page=0, size=${page.size}, sort='tip,' + ${nextDir})}">
+        Tip <span th:text="${(sortField == 'tip') ? (sortDir == 'DESC' ? '↓' : '↑') : '↕'}"></span>
+      </a>
+      <a class="btn btn--ember" th:href="@{/abonamente/new}">+ Cumpără abonament</a>
+    </div>
   </div>
 
-  <!-- Active passes; iterate over ${abonamente} when wired, sample shown otherwise -->
-  <div th:remove="${abonamente == null} ? 'none' : 'all'">
-    <article class="pass">
-      <span class="pass__rail"></span>
-      <div>
-        <div class="pass__tip">BUS</div>
-        <div class="pass__meta">STB · valabil 01 iun → 30 iun 2026</div>
-        <span class="badge badge--active" style="margin-top: var(--s-3)">● Activ</span>
-      </div>
-      <div class="qr" aria-label="Cod QR abonament"></div>
-    </article>
-
-    <article class="pass">
-      <span class="pass__rail" style="background: var(--ember)"></span>
-      <div>
-        <div class="pass__tip">METRO</div>
-        <div class="pass__meta">Metrorex · valabil 14 iun → 13 iul 2026</div>
-        <span class="badge badge--active" style="margin-top: var(--s-3)">● Activ</span>
-      </div>
-      <div class="qr" aria-label="Cod QR abonament"></div>
-    </article>
-
-    <article class="pass" style="opacity: 0.7">
-      <span class="pass__rail" style="background: var(--muted-dim)"></span>
-      <div>
-        <div class="pass__tip" style="color: var(--muted)">TRAM</div>
-        <div class="pass__meta">STB · expirat 31 mai 2026</div>
-        <span class="badge badge--expired" style="margin-top: var(--s-3)">Expirat</span>
-      </div>
-      <div class="qr" style="opacity: 0.3" aria-label="Cod QR expirat"></div>
-    </article>
+  <div th:if="${#lists.isEmpty(abonamente)}" class="panel" style="text-align:center; padding: var(--s-8)">
+    <p class="muted">Nu ai niciun abonament încă.</p>
+    <a class="btn btn--ember" th:href="@{/abonamente/new}" style="margin-top: var(--s-4)">Cumpără primul abonament</a>
   </div>
 
-  <!-- Real data loop (used once a controller supplies ${abonamente}) -->
-  <th:block th:if="${abonamente != null}">
+  <th:block th:unless="${#lists.isEmpty(abonamente)}">
     <article class="pass" th:each="a : ${abonamente}">
-      <span class="pass__rail"></span>
-      <div>
-        <div class="pass__tip" th:text="${a.tip}">BUS</div>
+      <span class="pass__rail"
+            th:style="${a.type == 'METRO'} ? 'background: var(--ember)' : (${a.type == 'TRAM'} ? 'background: var(--teal)' : '')">
+      </span>
+      <div style="flex:1">
+        <div class="pass__tip" th:text="${a.type}">BUS</div>
         <div class="pass__meta">
-          valabil <span th:text="${a.validFrom}">01 iun</span> →
-          <span th:text="${a.validUntil}">30 iun</span>
+          valabil
+          <span th:text="${#temporals.format(a.validFrom, 'dd/MM/yyyy')}">01/06/2026</span>
+          →
+          <span th:text="${#temporals.format(a.validUntil, 'dd/MM/yyyy')}">30/06/2026</span>
         </div>
-        <span class="badge badge--active" style="margin-top: var(--s-3)"
-              th:text="'● ' + ${a.status}">● Activ</span>
+        <span th:if="${a.validUntil != null and !a.validUntil.isBefore(T(java.time.LocalDate).now())}"
+              class="badge badge--active" style="margin-top: var(--s-3)">● Activ</span>
+        <span th:unless="${a.validUntil != null and !a.validUntil.isBefore(T(java.time.LocalDate).now())}"
+              class="badge badge--expired" style="margin-top: var(--s-3)">Expirat</span>
+        <a th:unless="${a.validUntil != null and !a.validUntil.isBefore(T(java.time.LocalDate).now())}"
+           th:href="@{/abonamente/new(tip=${a.type})}"
+           class="btn btn--ember" style="margin-top: var(--s-3)">Reînnoiește</a>
       </div>
       <div class="qr" aria-label="Cod QR abonament"></div>
     </article>
   </th:block>
+
+  <div th:if="${page.totalPages > 1}" class="pagination" style="margin-top: var(--s-5); display:flex; gap:var(--s-2); justify-content:center">
+    <a th:href="@{/abonamente(page=0, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.first} ? 'btn is-disabled' : 'btn'">«</a>
+    <a th:href="@{/abonamente(page=${page.number - 1}, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.first} ? 'btn is-disabled' : 'btn'">‹</a>
+    <span class="btn" style="pointer-events:none"
+          th:text="${page.number + 1} + ' / ' + ${page.totalPages}">1 / 3</span>
+    <a th:href="@{/abonamente(page=${page.number + 1}, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.last} ? 'btn is-disabled' : 'btn'">›</a>
+    <a th:href="@{/abonamente(page=${page.totalPages - 1}, size=${page.size}, sort=${sortField + ',' + #strings.toLowerCase(sortDir)})}"
+       th:class="${page.last} ? 'btn is-disabled' : 'btn'">»</a>
+  </div>
 
 </section>
 </body>

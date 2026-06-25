@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'bilete')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--violet)">
+      <span class="eyebrow">🎫 Evenimente</span>
+      <h1>Cumpără bilet</h1>
+      <span class="accent-bar"></span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <form th:action="@{/bilete}" th:object="${biletCreateDto}" action="/bilete" method="post">
+        <input type="hidden" th:field="*{evenimentId}"/>
+
+        <div class="field">
+          <span class="field__label">Eveniment</span>
+          <div class="input-box" style="pointer-events:none; opacity:.7"
+               th:text="${eveniment.name} + ' · ' + ${#temporals.format(eveniment.eventDate, 'dd MMM HH:mm')}">
+          </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(cards)}" class="alert alert-danger">
+          Nu ai niciun card PAYMENT. <a th:href="@{/card/new}">Adaugă un card</a> pentru a cumpăra bilete.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(cards)}" class="field">
+          <label class="field__label" for="cardId">Card de plată (PAYMENT)</label>
+          <select class="input-box" id="cardId" th:field="*{cardId}">
+            <option th:each="c : ${cards}"
+                    th:value="${c.id}"
+                    th:text="${c.maskedNumber != null ? c.maskedNumber : 'PAYMENT'} + ' — ' + ${#numbers.formatDecimal(c.balance, 1, 2)} + ' ' + ${c.currency}">
+            </option>
+          </select>
+          <span class="field__error" th:if="${#fields.hasErrors('cardId')}" th:errors="*{cardId}"></span>
+        </div>
+
+        <button class="btn btn--violet btn--block" type="submit" style="margin-top: var(--s-2)"
+                th:unless="${#lists.isEmpty(cards)}"
+                th:text="'Confirmă — ' + ${eveniment.price} + ' RON'">
+          Confirmă
+        </button>
+      </form>
+    </div>
+
+    <aside class="panel">
+      <span class="eyebrow">Detalii eveniment</span>
+      <h3 style="margin: var(--s-3) 0" th:text="${eveniment.name}">Eveniment</h3>
+      <div class="txn" style="grid-template-columns: 1fr auto; padding-left:0; padding-right:0">
+        <span class="muted">Locație</span>
+        <span th:text="${eveniment.location}">—</span>
+      </div>
+      <div class="txn" style="grid-template-columns: 1fr auto; padding-left:0; padding-right:0">
+        <span class="muted">Dată</span>
+        <span class="mono" th:text="${#temporals.format(eveniment.eventDate, 'dd/MM/yyyy HH:mm')}">—</span>
+      </div>
+      <div class="txn" style="grid-template-columns: 1fr auto; padding-left:0; padding-right:0">
+        <span class="muted">Preț bilet</span>
+        <span class="mono" th:text="${eveniment.price} + ' RON'">—</span>
+      </div>
+      <div class="txn" style="grid-template-columns: 1fr auto; padding-left:0; padding-right:0; border-bottom:none">
+        <span class="muted">Locuri disponibile</span>
+        <span class="mono" th:text="${eveniment.availableSeats}">—</span>
+      </div>
+    </aside>
+  </div>
+
+</section>
+</body>
+</html>

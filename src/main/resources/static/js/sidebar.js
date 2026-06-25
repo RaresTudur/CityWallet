@@ -1,12 +1,9 @@
-/* sidebar.js — keyboard accessibility for the icon-only sidebar.
-   Hover labels are pure CSS; this adds focus reveal + arrow-key roving. */
 (function () {
   const nav = document.querySelector(".nav");
   if (!nav) return;
 
   const items = Array.from(nav.querySelectorAll(".nav__item"));
 
-  // Reveal the label on keyboard focus, mirroring the CSS hover behaviour.
   items.forEach((item) => {
     const label = item.querySelector(".nav__label");
     if (!label) return;
@@ -20,7 +17,6 @@
     });
   });
 
-  // Up/Down arrows move between nav items.
   nav.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const i = items.indexOf(document.activeElement);

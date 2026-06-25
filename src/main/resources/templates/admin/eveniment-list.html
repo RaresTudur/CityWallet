@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'admin')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--danger, #f87171)">
+      <span class="eyebrow">🛡️ Admin</span>
+      <h1>Gestionare Evenimente</h1>
+      <span class="accent-bar"></span>
+    </div>
+    <div style="display:flex; gap: var(--s-3)">
+      <a class="btn" th:href="@{/admin/users}">Utilizatori</a>
+      <a class="btn" th:href="@{/admin/tags}">Tags</a>
+      <a class="btn btn--primary" th:href="@{/admin/evenimente/new}">+ Eveniment nou</a>
+    </div>
+  </div>
+
+  <div th:if="${#lists.isEmpty(evenimente)}" class="panel" style="text-align:center; padding: var(--s-8)">
+    <p class="muted">Nu există evenimente. Creează primul eveniment.</p>
+  </div>
+
+  <div class="panel" style="padding: 0" th:unless="${#lists.isEmpty(evenimente)}">
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Nume</th>
+            <th>Locație</th>
+            <th>Data</th>
+            <th class="num">Preț</th>
+            <th>Locuri</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="e : ${evenimente}">
+            <td th:text="${e.name}">—</td>
+            <td class="muted" th:text="${e.location}">—</td>
+            <td class="mono" th:text="${#temporals.format(e.eventDate, 'dd MMM yyyy HH:mm')}">—</td>
+            <td class="num" th:text="${e.price} + ' RON'">—</td>
+            <td th:text="${e.availableSeats} + '/' + ${e.totalSeats}">—</td>
+            <td style="display:flex; gap: var(--s-2)">
+              <a class="btn" th:href="@{/admin/evenimente/{id}/edit(id=${e.id})}">Editează</a>
+              <form th:action="@{/admin/evenimente/{id}/delete(id=${e.id})}" method="post">
+                <button class="btn" type="submit"
+                        style="color:var(--danger); border-color:rgba(248,113,122,0.3)"
+                        onclick="return confirm('Ești sigur că vrei să ștergi acest eveniment?')">
+                  Șterge
+                </button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+</body>
+</html>

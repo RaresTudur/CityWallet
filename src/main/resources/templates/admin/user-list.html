@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'admin')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--danger, #f87171)">
+      <span class="eyebrow">🛡️ Admin</span>
+      <h1>Gestionare Utilizatori</h1>
+      <span class="accent-bar"></span>
+    </div>
+    <a class="btn" th:href="@{/admin/evenimente}">← Înapoi la Evenimente</a>
+  </div>
+
+  <div th:if="${successMessage}" class="alert alert--success" th:text="${successMessage}"></div>
+  <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+  <div class="panel" style="padding: 0">
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Nume</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Înregistrat</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="u : ${users}">
+            <td th:text="${u.firstName} + ' ' + ${u.lastName}">—</td>
+            <td class="muted mono" th:text="${u.email}">—</td>
+            <td>
+              <span th:if="${u.role == 'ADMIN'}" class="badge badge--active">ADMIN</span>
+              <span th:unless="${u.role == 'ADMIN'}" class="badge">USER</span>
+            </td>
+            <td class="muted" th:text="${#temporals.format(u.createdAt, 'dd MMM yyyy')}">—</td>
+            <td>
+              <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post">
+                <button class="btn" type="submit"
+                        style="color:var(--danger); border-color:rgba(248,113,122,0.3)"
+                        onclick="return confirm('Ești sigur că vrei să ștergi acest utilizator?')">
+                  Șterge
+                </button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+</body>
+</html>

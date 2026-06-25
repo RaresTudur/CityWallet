@@ -3,6 +3,8 @@ package com.citywallet.citywallet.domain;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -19,7 +21,8 @@ public class Tranzactie {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "card_id", nullable = false)
+    @JoinColumn(name = "card_id")
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Card card;
 
     @Column(name = "amount", nullable = false)

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::section}, 'admin')}">
+<body>
+<section>
+
+  <div class="page-head">
+    <div class="page-head__title" style="--accent: var(--danger, #f87171)">
+      <span class="eyebrow">🛡️ Admin</span>
+      <h1>Gestionare Tags</h1>
+      <span class="accent-bar"></span>
+    </div>
+    <a class="btn" th:href="@{/admin/evenimente}">← Înapoi la Evenimente</a>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h3 style="margin-bottom: var(--s-4)">Tag nou</h3>
+      <form th:action="@{/admin/tags}" th:object="${tagDto}" method="post">
+        <div class="field">
+          <label class="field__label" for="name">Numele tag-ului</label>
+          <input class="input-box" th:classappend="${#fields.hasErrors('name')} ? 'input-box--error'"
+                 type="text" id="name" th:field="*{name}" placeholder="Muzică, Sport, Cultură..." required/>
+          <span class="field__error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+        <button class="btn btn--primary" type="submit">+ Adaugă tag</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom: var(--s-4)">Taguri existente</h3>
+      <div th:if="${#lists.isEmpty(tags)}" class="muted">Nu există taguri.</div>
+      <div th:each="t : ${tags}" style="display:flex; justify-content:space-between; align-items:center; padding: var(--s-2) 0; border-bottom: 1px solid var(--surface-1)">
+        <span th:text="${t.name}">Tag</span>
+        <form th:action="@{/admin/tags/{id}/delete(id=${t.id})}" method="post">
+          <button class="btn" type="submit"
+                  style="font-size: var(--t-xs); color:var(--danger); border-color:rgba(248,113,122,0.3)">
+            Șterge
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</section>
+</body>
+</html>

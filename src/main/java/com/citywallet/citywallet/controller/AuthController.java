@@ -1,48 +1,45 @@
 package com.citywallet.citywallet.controller;
 
-
 import com.citywallet.citywallet.Service.UserService;
 import com.citywallet.citywallet.dto.RegisterDto;
-import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 @RequiredArgsConstructor
-public class AuthController
-{
+public class AuthController {
+
     private final UserService userService;
 
     @GetMapping("/register")
-    public String showRegister(Model model)
-    {
+    public String showRegister(Model model) {
         model.addAttribute("registerDto", new RegisterDto());
         return "auth/register";
     }
 
     @GetMapping("/login")
-    public String showLogin()
-    {
+    public String showLogin() {
         return "auth/login";
     }
 
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute RegisterDto registerDto, Model model)
-    {
-        try
-        {
-            userService.register(registerDto);
-            return "redirect:/login";
+    public String registerUser(@Valid @ModelAttribute("registerDto") RegisterDto registerDto,
+                               BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            return "auth/register";
         }
-        catch (Exception e)
-        {
+        try {
+            userService.register(registerDto);
+            return "redirect:/login?registered";
+        } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
-            return "/auth/register";
+            return "auth/register";
         }
     }
-
 }

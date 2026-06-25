@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pagină negăsită · CityWallet</title>
+  <link rel="stylesheet" th:href="@{/css/tokens.css}" href="/css/tokens.css"/>
+  <link rel="stylesheet" th:href="@{/css/base.css}" href="/css/base.css"/>
+  <link rel="stylesheet" th:href="@{/css/components.css}" href="/css/components.css"/>
+  <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css"/>
+</head>
+<body class="auth">
+<div class="auth__grid" aria-hidden="true"></div>
+<main class="auth__card" style="text-align: center; gap: var(--s-4)">
+  <div class="auth__brand">
+    <span class="auth__mark" style="width: auto; padding: 0 var(--s-3)">404</span>
+    <div>
+      <h1>Pagină negăsită</h1>
+      <p class="muted">Această pagină nu există sau a fost mutată.</p>
+    </div>
+  </div>
+  <div class="auth__rule"></div>
+  <a class="btn btn--primary btn--block" th:href="@{/dashboard}" href="/dashboard">← Înapoi la dashboard</a>
+  <p class="auth__switch muted" style="margin-top: var(--s-3)">
+    <a th:href="@{/}" href="/" class="c-teal">Pagina principală</a>
+  </p>
+</main>
+</body>
+</html>

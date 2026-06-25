@@ -38,10 +38,58 @@
           </div>
         </div>
 
+        <div id="payment-fields">
+          <div class="field">
+            <label class="field__label" for="cardNumber">Număr card</label>
+            <input class="input-box mono" th:classappend="${#fields.hasErrors('cardNumber')} ? 'input-box--error'"
+                   type="text" id="cardNumber" th:field="*{cardNumber}"
+                   placeholder="1234567890123456" maxlength="16" minlength="16"
+                   pattern="\d{16}" inputmode="numeric"/>
+            <span class="field__error" th:if="${#fields.hasErrors('cardNumber')}" th:errors="*{cardNumber}"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="cardHolder">Titular card</label>
+            <input class="input-box" th:classappend="${#fields.hasErrors('cardHolder')} ? 'input-box--error'"
+                   type="text" id="cardHolder" th:field="*{cardHolder}"
+                   placeholder="ION POPESCU" minlength="2" maxlength="50" style="text-transform: uppercase"/>
+            <span class="field__error" th:if="${#fields.hasErrors('cardHolder')}" th:errors="*{cardHolder}"></span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s-3)">
+            <div class="field">
+              <label class="field__label" for="expiryMonth">Lună expirare</label>
+              <input class="input-box mono" th:classappend="${#fields.hasErrors('expiryMonth')} ? 'input-box--error'"
+                     type="number" id="expiryMonth" th:field="*{expiryMonth}"
+                     placeholder="MM" min="1" max="12"/>
+              <span class="field__error" th:if="${#fields.hasErrors('expiryMonth')}" th:errors="*{expiryMonth}"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="expiryYear">An expirare</label>
+              <input class="input-box mono" th:classappend="${#fields.hasErrors('expiryYear')} ? 'input-box--error'"
+                     type="number" id="expiryYear" th:field="*{expiryYear}"
+                     placeholder="YYYY" min="2026"/>
+              <span class="field__error" th:if="${#fields.hasErrors('expiryYear')}" th:errors="*{expiryYear}"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cvc">CVC</label>
+              <input class="input-box mono" th:classappend="${#fields.hasErrors('cvc')} ? 'input-box--error'"
+                     type="password" id="cvc" th:field="*{cvc}"
+                     placeholder="•••" maxlength="4" inputmode="numeric" autocomplete="off"/>
+              <span class="field__error" th:if="${#fields.hasErrors('cvc')}" th:errors="*{cvc}"></span>
+            </div>
+          </div>
+
+          <span class="field__error" th:if="${#fields.hasErrors('expiryValid')}" th:errors="*{expiryValid}"></span>
+          <span class="field__error" th:if="${#fields.hasErrors('paymentCardComplete')}" th:errors="*{paymentCardComplete}"></span>
+        </div>
+
         <div class="field">
           <label class="field__label" for="initialBalance">Sold inițial</label>
-          <input class="input-box" type="number" id="initialBalance"
+          <input class="input-box" th:classappend="${#fields.hasErrors('initialBalance')} ? 'input-box--error'"
+                 type="number" id="initialBalance"
                  th:field="*{initialBalance}" min="0" step="0.01" placeholder="0.00"/>
+          <span class="field__error" th:if="${#fields.hasErrors('initialBalance')}" th:errors="*{initialBalance}"></span>
         </div>
 
         <div class="field">
@@ -81,6 +129,31 @@
       </div>
     </aside>
   </div>
+
+
+<script>
+  (function () {
+    var fields = document.getElementById('payment-fields');
+    var radios = document.querySelectorAll('input[name="type"]');
+    var paymentInputs = fields.querySelectorAll('input');
+
+    function toggle() {
+      var selected = document.querySelector('input[name="type"]:checked');
+      var isPayment = selected && selected.value === 'PAYMENT';
+      fields.style.display = isPayment ? '' : 'none';
+      paymentInputs.forEach(function (el) {
+        if (isPayment) {
+          el.setAttribute('required', '');
+        } else {
+          el.removeAttribute('required');
+        }
+      });
+    }
+
+    radios.forEach(function (r) { r.addEventListener('change', toggle); });
+    toggle();
+  })();
+</script>
 
 </section>
 </body>

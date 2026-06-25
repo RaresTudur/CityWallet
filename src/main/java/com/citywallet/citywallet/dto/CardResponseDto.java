@@ -16,4 +16,8 @@ public class CardResponseDto {
     private BigDecimal balance;
     private String currency;
     private LocalDateTime updatedAt;
+    private String maskedNumber;
+    private String cardHolder;
+    private Integer expiryMonth;
+    private Integer expiryYear;
 }

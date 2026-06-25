@@ -7,12 +7,8 @@
   <div class="page-head">
     <div class="page-head__title" style="--accent: var(--teal)">
       <span class="eyebrow">Portofel</span>
-      <h1>Bună, <span th:text="${userFirstName} ?: 'Rareș'">Rareș</span>.</h1>
+      <h1>Bună, <span th:text="${userFirstName}">utilizator</span>.</h1>
     </div>
-  </div>
-
-  <div th:if="${errorMessage}" class="alert alert-danger">
-    <span th:text="${errorMessage}"></span>
   </div>
 
   <th:block th:if="${not #lists.isEmpty(wallet.getCards())}">
@@ -32,14 +28,13 @@
         <div class="tc__balance">
           <span class="label">Sold disponibil</span>
           <span class="tc__amount">
-            <span th:text="${card.balance}">0.00</span>
+            <span th:text="${#numbers.formatDecimal(card.balance, 1, 2)}">0.00</span>
             <span class="cur" th:text="${card.currency}">RON</span>
           </span>
         </div>
 
         <div class="tc__bottom">
-          <span class="tc__name" th:text="${userName}">Rareș Tudur</span>
-          <span class="tc__since">din 2024</span>
+          <span class="tc__name" th:text="${card.getCardHolder() ?: username}">—</span>
         </div>
 
         <div class="tc__stripe" aria-hidden="true"></div>
@@ -47,81 +42,75 @@
     </div>
 
     <div class="action-row" style="margin-top: var(--s-5)">
-      <a class="btn btn--primary" th:href="@{/card/new}" href="/card/new">+ Card nou</a>
-      <a class="btn btn--ember" th:href="@{/abonamente/nou}" href="/abonamente/nou">🚌 Abonament</a>
-      <a class="btn btn--violet" th:href="@{/evenimente}" href="/evenimente">🎫 Bilet</a>
-      <a class="btn btn--moss" th:href="@{/sgr}" href="/sgr">♻️ SGR</a>
+      <a class="btn btn--primary" th:href="@{/card/new}">+ Card nou</a>
+      <a class="btn btn--ember" th:href="@{/abonamente/new}">Abonament</a>
+      <a class="btn btn--violet" th:href="@{/evenimente}">Bilet</a>
+      <a class="btn btn--moss" th:href="@{/sgr}">SGR</a>
     </div>
 
-    <!-- Quick stats -->
     <div class="stat-grid section">
       <div class="stat">
-        <div class="stat__value c-ember">2</div>
+        <div class="stat__value c-ember" th:text="${activeAbonamente}">0</div>
         <div class="stat__label">Abonamente active</div>
       </div>
       <div class="stat">
-        <div class="stat__value c-violet">3</div>
-        <div class="stat__label">Bilete viitoare</div>
+        <div class="stat__value c-violet" th:text="${validBilete}">0</div>
+        <div class="stat__label">Bilete valabile</div>
       </div>
       <div class="stat">
-        <div class="stat__value c-moss mono">+18.50</div>
+        <div class="stat__value c-moss mono"
+             th:text="${sgrThisMonth.compareTo(T(java.math.BigDecimal).ZERO) > 0} ? ('+' + ${#numbers.formatDecimal(sgrThisMonth, 1, 2)}) : '0.00'">
+          0.00
+        </div>
         <div class="stat__label">SGR luna aceasta</div>
       </div>
     </div>
 
-    <!-- Recent transactions -->
     <div class="section">
       <div class="section__head">
         <h2>Tranzacții recente</h2>
-        <a class="muted" th:href="@{/tranzactii}" href="/tranzactii" style="font-size: var(--t-sm)">Vezi toate →</a>
+        <a class="muted" th:href="@{/tranzactii}" style="font-size: var(--t-sm)">Vezi toate →</a>
       </div>
 
-      <div class="panel" style="padding: var(--s-2) var(--s-4)">
+      <div th:if="${#lists.isEmpty(recentTranzactii)}" class="panel muted"
+           style="text-align:center; padding: var(--s-6)">
+        Nu ai nicio tranzacție înregistrată.
+      </div>
+
+      <div class="panel" style="padding: var(--s-2) var(--s-4)" th:unless="${#lists.isEmpty(recentTranzactii)}">
         <div class="txn-list">
-
-          <div class="txn">
-            <span class="txn__icon"><span class="dot dot--ember"></span>🚌</span>
-            <span><span class="txn__label">Abonament STB</span><br/>
-                  <span class="txn__sub">Transport lunar</span></span>
-            <span class="txn__date">20 iun</span>
-            <span class="txn__amount mono">−45.00</span>
+          <div class="txn" th:each="t : ${recentTranzactii}">
+            <span class="txn__icon">
+              <span th:switch="${t.category}">
+                <span th:case="'ABONAMENT'" class="dot dot--ember"></span>
+                <span th:case="'BILET'" class="dot dot--violet"></span>
+                <span th:case="'SGR'" class="dot dot--moss"></span>
+                <span th:case="'REFUND_BILET'" class="dot dot--moss"></span>
+                <span th:case="*" class="dot dot--teal"></span>
+              </span>
+            </span>
+            <span>
+              <span class="txn__label" th:text="${t.description} ?: '—'">—</span><br/>
+              <span class="txn__sub muted" th:text="${t.category}">—</span>
+            </span>
+            <span class="txn__date" th:text="${#temporals.format(t.createdAt, 'dd MMM')}">—</span>
+            <span th:if="${'CREDIT'.equals(t.type)}"
+                  class="txn__amount txn__amount--in mono"
+                  th:text="'+' + ${#numbers.formatDecimal(t.amount, 1, 2)}">+0.00</span>
+            <span th:unless="${'CREDIT'.equals(t.type)}"
+                  class="txn__amount mono"
+                  th:text="'−' + ${#numbers.formatDecimal(t.amount, 1, 2)}">−0.00</span>
           </div>
-
-          <div class="txn">
-            <span class="txn__icon"><span class="dot dot--moss"></span>♻️</span>
-            <span><span class="txn__label">SGR Kaufland</span><br/>
-                  <span class="txn__sub">Băneasa</span></span>
-            <span class="txn__date">18 iun</span>
-            <span class="txn__amount txn__amount--in mono">+2.50</span>
-          </div>
-
-          <div class="txn">
-            <span class="txn__icon"><span class="dot dot--violet"></span>🎫</span>
-            <span><span class="txn__label">Concert Arena</span><br/>
-                  <span class="txn__sub">Romexpo · rândul 12</span></span>
-            <span class="txn__date">15 iun</span>
-            <span class="txn__amount mono">−120.00</span>
-          </div>
-
-          <div class="txn">
-            <span class="txn__icon"><span class="dot dot--ember"></span>🚇</span>
-            <span><span class="txn__label">Abonament Metrorex</span><br/>
-                  <span class="txn__sub">Transport lunar</span></span>
-            <span class="txn__date">14 iun</span>
-            <span class="txn__amount mono">−80.00</span>
-          </div>
-
         </div>
       </div>
     </div>
 
   </th:block>
 
-  <!-- Empty state — no wallet.getCards() -->
   <div class="panel section" th:unless="${not #lists.isEmpty(wallet.getCards())}"
        style="text-align: center; padding: var(--s-8) var(--s-4)">
     <p class="muted" style="margin-bottom: var(--s-4)">Nu ai niciun card înrolat încă.</p>
-    <a class="btn btn--primary" th:href="@{/card/new}" href="/card/new">+ Adaugă primul card</a>
+    <a class="btn btn--primary" th:href="@{/card/new}">+ Adaugă primul card</a>
   </div>
 
 </section>
